@@ -1,0 +1,64 @@
+{
+  "name": "c-plate",
+  "productName": "C-Plate",
+  "version": "0.1.6",
+  "description": "命令速查便利贴：内置 Windows / Linux / macOS 常用命令，可导入自己的命令，托盘常驻、快捷键呼出。",
+  "main": "main.js",
+  "author": "DestinyJazz",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DestinyJazz/c-plate.git"
+  },
+  "homepage": "https://github.com/DestinyJazz/c-plate",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "icons": "node scripts/make-icon.js",
+    "readme-media": "node scripts/readme-media/run.js",
+    "dist": "electron-builder --win",
+    "dist:ci": "electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "io.github.destinyjazz.cplate",
+    "productName": "C-Plate",
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "src/**",
+      "data/**",
+      "assets/**"
+    ],
+    "extraFiles": [
+      {
+        "from": "LICENSE",
+        "to": "LICENSE.txt"
+      },
+      {
+        "from": "NOTICE",
+        "to": "NOTICE.txt"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "C-Plate-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "C-Plate-${version}-portable.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
+  }
+}

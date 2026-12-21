@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<title>C-Plate</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="text" autocomplete="off" spellcheck="false" autofocus data-i18n-ph="searchPh" data-i18n-aria="searchAria">
+    </label>
+    <button id="pin" class="icon">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg>
+    </button>
+    <button id="themeBtn" class="icon">
+      <svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <button id="openDlg" class="icon" data-i18n-title="settingsTitle" data-i18n-aria="dlgTitle">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+    </button>
+  </div>
+  <div class="filters">
+    <div class="seg" id="plat" data-i18n-title="platHint">
+      <button data-v="all" class="on" data-i18n="all"></button><button data-v="windows">Windows</button><button data-v="linux">Linux</button><button data-v="macos">macOS</button>
+    </div>
+    <div class="seg" id="src">
+      <button data-v="all" class="on" data-i18n="all"></button><button data-v="builtin" data-i18n="builtin"></button><button data-v="mine" data-i18n="mine"></button>
+    </div>
+    <select id="cat" data-i18n-aria="catAria"></select>
+  </div>
+</header>
+
+<main id="list" role="listbox" data-i18n-aria="listAria"></main>
+
+<footer>
+  <span id="count"></span>
+  <span id="keys" data-i18n="keys"></span>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="drop" data-i18n="drop"></div>
+
+<dialog id="dlg">
+  <div class="dlg-head">
+    <h2><span data-i18n="dlgTitle"></span> <span id="ver" class="ver"></span></h2>
+    <button class="icon" id="dlgClose" data-i18n-aria="close">✕</button>
+  </div>
+  <div class="dlg-body">
+    <section>
+      <h3 data-i18n="myCommands"></h3>
+      <div class="btns">
+        <button id="btnImport" class="primary" data-i18n="importFile"></button>
+        <button id="btnPaste" data-i18n="pasteImport"></button>
+        <button id="btnTpl" data-i18n="exportTpl"></button>
+        <button id="btnExport" data-i18n="backup"></button>
+      </div>
+      <p class="hint" data-i18n="importHint"></p>
+      <ul id="sources"></ul>
+      <details>
+        <summary data-i18n="fmtSummary"></summary>
+        <div class="fmt" data-i18n-html="fmtHtml"></div>
+      </details>
+    </section>
+    <section>
+      <h3 data-i18n="settings"></h3>
+      <div class="row">
+        <span class="label" data-i18n="appearance"></span>
+        <div class="seg" id="themeSeg">
+          <button data-v="system" data-i18n="themeSystem"></button><button data-v="light" data-i18n="themeLight"></button><button data-v="dark" data-i18n="themeDark"></button>
+        </div>
+      </div>
+      <div class="row">
+        <span class="label" data-i18n="language"></span>
+        <div class="seg" id="langSeg">
+          <button data-v="zh">中文</button><button data-v="en">English</button>
+        </div>
+      </div>
+      <div class="row">
+        <span class="label" data-i18n="hotkey"></span>
+        <input id="hotkey" readonly data-i18n-ph="hotkeyPh">
+        <button id="hkClear" data-i18n="clear"></button>
+      </div>
+      <p class="hint" id="hkMsg"></p>
+      <label class="row"><input type="checkbox" id="optTop"> <span data-i18n="optTop"></span></label>
+      <label class="row"><input type="checkbox" id="optHide"> <span data-i18n="optHide"></span></label>
+      <label class="row"><input type="checkbox" id="optLogin"> <span data-i18n="optLogin"></span><span id="loginNote" class="muted"></span></label>
+      <div class="btns"><button id="btnDataDir" data-i18n="dataDir"></button></div>
+    </section>
+  </div>
+</dialog>
+
+<dialog id="pasteDlg" class="wide">
+  <div class="dlg-head">
+    <h2 id="pasteTitle" data-i18n="pasteTitle"></h2>
+    <button class="icon" id="pasteClose" data-i18n-aria="close">✕</button>
+  </div>
+  <div class="dlg-body">
+    <p class="hint" data-i18n="pasteHint"></p>
+    <div class="grid-wrap">
+      <table id="grid">
+        <colgroup>
+          <col class="c-rn"><col class="c-cmd"><col class="c-desc"><col class="c-plat"><col class="c-cat"><col class="c-tags"><col class="c-note"><col class="c-act">
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="rn">#</th>
+            <th data-i18n="colCmd"></th>
+            <th data-i18n="colDesc"></th>
+            <th data-i18n="colPlat" data-i18n-title="platTitle"></th>
+            <th data-i18n="colCat"></th>
+            <th data-i18n="colTags" data-i18n-title="tagsTitle"></th>
+            <th data-i18n="colNote"></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="gridBody"></tbody>
+      </table>
+    </div>
+    <div class="btns grid-btns">
+      <button id="gridAdd" data-i18n="addRow"></button>
+      <button id="gridClear" data-i18n="clearAll"></button>
+    </div>
+    <div class="row">
+      <span data-i18n="name"></span>
+      <input id="pasteName" maxlength="60" data-i18n-aria="name">
+    </div>
+    <p id="pasteStatus" class="hint" role="status"></p>
+    <div class="btns end">
+      <button id="pasteCancel" data-i18n="cancel"></button>
+      <button id="pasteOk" class="primary" disabled data-i18n="doImport"></button>
+    </div>
+  </div>
+</dialog>
+<datalist id="dlPlat">
+  <option value="windows"></option><option value="linux"></option><option value="mac"></option><option value="all"></option>
+  <option value="powershell"></option><option value="cmd"></option>
+</datalist>
+<datalist id="dlCat"></datalist>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

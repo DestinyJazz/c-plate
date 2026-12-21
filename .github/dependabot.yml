@@ -1,0 +1,17 @@
+# 每周检查依赖更新。Electron 的更新常常包含 Chromium 的安全修复，要跟上。
+# cooldown：新版本发布满几天才提更新，避开刚发布就被发现投毒的版本。
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

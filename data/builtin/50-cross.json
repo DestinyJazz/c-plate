@@ -1,0 +1,117 @@
+{
+  "platforms": ["windows", "linux", "macos"],
+  "groups": [
+    {
+      "cat": "网络 Network",
+      "note": "Windows PowerShell 5.1 里 curl 是 Invoke-WebRequest 的别名，请输入 curl.exe",
+      "note_en": "In Windows PowerShell 5.1, curl is an alias for Invoke-WebRequest; type curl.exe",
+      "items": [
+        ["curl -vI https://<host>", "只看响应头，同时显示 TLS 握手过程", "Show response headers and TLS handshake", "http https tls curl"],
+        ["curl -vk https://<host>", "忽略证书错误测试 HTTPS", "Test HTTPS ignoring certificate errors", "http https 证书 curl"],
+        ["curl --resolve <host>:443:<ip> https://<host>/", "指定 IP 访问域名（绕过 DNS，测试某台后端）", "Pin a hostname to an IP for one request", "dns 绕过 http curl"],
+        ["curl -x http://<proxy>:<port> https://<host>", "通过代理访问", "Request through a proxy", "代理 proxy curl"],
+        ["curl -O <url>", "下载文件（保留原文件名）", "Download a file", "下载 curl"],
+        ["curl ifconfig.me", "查看本机的公网出口 IP", "Show your public egress IP", "公网ip 出口 nat curl"]
+      ]
+    },
+    {
+      "cat": "远程 Remote",
+      "items": [
+        ["ssh <user>@<host>", "SSH 登录", "SSH into a host", "ssh 登录"],
+        ["ssh -p <port> <user>@<host>", "指定端口 SSH 登录", "SSH on a custom port", "ssh 端口"],
+        ["ssh -i <keyfile> <user>@<host>", "用指定私钥登录", "SSH with a specific key", "ssh 密钥"],
+        ["ssh -J <user>@<jump-host> <user>@<host>", "通过跳板机登录", "SSH through a jump host", "ssh 跳板机 堡垒机"],
+        ["ssh -L 8080:<target>:80 <user>@<host>", "本地端口转发：访问本机 8080 = 从服务器访问 target:80", "Local port forward", "ssh 隧道 端口转发 tunnel"],
+        ["ssh -R 9000:localhost:22 <user>@<host>", "远程端口转发：服务器的 9000 转到本机 22", "Remote port forward", "ssh 隧道 端口转发 tunnel"],
+        ["ssh -D 1080 <user>@<host>", "开 SOCKS5 代理", "Dynamic SOCKS proxy", "ssh 代理 socks"],
+        ["ssh -vvv <user>@<host>", "SSH 详细调试输出（排查连不上）", "Verbose SSH debugging", "ssh 调试"],
+        ["ssh-keygen -t ed25519 -C \"<comment>\"", "生成 SSH 密钥对", "Generate an SSH key pair", "ssh 密钥 生成"],
+        ["ssh-keygen -R <host>", "删除 known_hosts 里的旧主机指纹（主机重装后报警时用）", "Remove a host from known_hosts", "ssh 指纹 known_hosts"],
+        ["scp <file> <user>@<host>:<path>", "上传文件", "Copy a file to a remote host", "scp 上传 传输"],
+        ["scp -r <user>@<host>:<path> .", "下载远程目录到当前目录", "Copy a remote directory here", "scp 下载 传输"],
+        ["sftp <user>@<host>", "交互式文件传输", "Interactive file transfer", "sftp 传输"]
+      ]
+    },
+    {
+      "cat": "安全与证书 Security",
+      "note": "Windows 默认没有 openssl，可以用 Git for Windows 自带的",
+      "note_en": "Windows has no openssl by default; use the one bundled with Git for Windows",
+      "items": [
+        ["openssl s_client -connect <host>:443 -servername <host>", "查看服务器证书链和 TLS 握手", "Inspect a server's TLS handshake and chain", "证书 tls ssl https 握手"],
+        ["openssl x509 -in <cert>.pem -noout -subject -issuer -dates", "查看证书主题、签发者、有效期", "Show subject, issuer and validity", "证书 到期 有效期"],
+        ["openssl x509 -in <cert>.pem -noout -text", "查看证书全部详情（含 SAN）", "Show full certificate details", "证书 san"],
+        ["openssl req -new -newkey rsa:2048 -nodes -keyout <name>.key -out <name>.csr", "生成私钥和 CSR", "Generate a private key and CSR", "证书 csr 私钥"],
+        ["openssl req -in <name>.csr -noout -text", "查看 CSR 内容", "Inspect a CSR", "证书 csr"],
+        ["openssl pkcs12 -in <file>.pfx -out <file>.pem -nodes", "PFX / P12 转 PEM", "Convert PFX/P12 to PEM", "证书 转换 pfx"],
+        ["openssl pkcs12 -export -out <file>.pfx -inkey <name>.key -in <cert>.crt", "私钥加证书打包成 PFX", "Bundle key and cert into PFX", "证书 转换 pfx"],
+        ["openssl x509 -inform der -in <cert>.cer -out <cert>.pem", "DER 格式转 PEM", "Convert DER to PEM", "证书 转换 der"],
+        ["openssl rand -hex 16", "生成随机字符串", "Generate a random hex string", "随机 密码"]
+      ]
+    },
+    {
+      "cat": "Git",
+      "items": [
+        ["git status", "查看工作区状态", "Show working tree status", "git 状态"],
+        ["git log --oneline --graph --decorate -20", "最近 20 次提交的简洁历史", "Compact commit graph", "git 历史 日志"],
+        ["git diff", "查看未暂存的改动", "Show unstaged changes", "git 改动 diff"],
+        ["git diff --staged", "查看已暂存的改动", "Show staged changes", "git 改动 diff"],
+        ["git pull --rebase", "拉取并变基", "Pull with rebase", "git 拉取 pull"],
+        ["git switch -c <branch>", "新建并切换分支", "Create and switch to a branch", "git 分支 branch"],
+        ["git stash", "暂存当前改动（git stash pop 恢复）", "Stash local changes", "git 暂存 stash"],
+        ["git restore <file>", "撤销某个文件的未暂存改动", "Discard unstaged changes to a file", "git 撤销 还原"],
+        ["git commit --amend --no-edit", "把改动追加到上一次提交", "Amend the last commit", "git 提交 amend"],
+        ["git reset --hard origin/<branch>", "丢弃本地所有改动，与远程一致", "Reset hard to the remote branch", "git 重置 reset", "⚠ 本地未提交的改动会丢失", "⚠ Uncommitted local changes are lost"],
+        ["git clone <url>", "克隆仓库", "Clone a repository", "git 克隆 clone"],
+        ["git remote -v", "查看远程仓库地址", "Show remotes", "git 远程 remote"],
+        ["git branch -a", "列出所有分支", "List all branches", "git 分支 branch"],
+        ["git blame <file>", "查看每一行最后是谁改的", "Show who last changed each line", "git 追溯 blame"],
+        ["git log -p -- <file>", "查看某个文件的修改历史", "Show a file's change history", "git 历史 文件"]
+      ]
+    },
+    {
+      "cat": "Docker",
+      "items": [
+        ["docker ps -a", "列出所有容器（包括已停止的）", "List all containers", "docker 容器"],
+        ["docker logs -f --tail 100 <container>", "实时查看容器日志", "Follow container logs", "docker 日志"],
+        ["docker exec -it <container> sh", "进入容器（有 bash 就用 bash）", "Open a shell in a container", "docker 进入 exec"],
+        ["docker images", "列出镜像", "List images", "docker 镜像"],
+        ["docker run -d --name <name> -p 8080:80 <image>", "后台运行容器并映射端口", "Run a container detached with a port mapping", "docker 运行"],
+        ["docker inspect <container>", "查看容器详细配置（IP、挂载、环境变量）", "Inspect a container", "docker 配置"],
+        ["docker stats", "容器的 CPU 和内存实时占用", "Live container resource usage", "docker 性能"],
+        ["docker cp <container>:<path> .", "从容器里拷文件出来", "Copy files out of a container", "docker 复制"],
+        ["docker compose up -d", "启动 compose 服务", "Start compose services", "docker compose"],
+        ["docker compose down", "停止并删除 compose 服务", "Stop and remove compose services", "docker compose"],
+        ["docker compose logs -f", "查看 compose 服务日志", "Follow compose logs", "docker compose 日志"],
+        ["docker system df", "查看 Docker 占用的空间", "Show Docker disk usage", "docker 空间"],
+        ["docker system prune", "清理停止的容器、无用网络和悬空镜像", "Remove unused Docker data", "docker 清理 空间", "⚠ 会删除已停止的容器", "⚠ Deletes stopped containers"]
+      ]
+    },
+    {
+      "cat": "Kubernetes",
+      "items": [
+        ["kubectl get pods -A", "列出所有命名空间的 Pod", "List pods in all namespaces", "k8s pod"],
+        ["kubectl get pods -o wide -n <namespace>", "列出 Pod 及所在节点和 IP", "List pods with node and IP", "k8s pod"],
+        ["kubectl describe pod <pod> -n <namespace>", "查看 Pod 详情和事件（排查起不来）", "Describe a pod with events", "k8s pod 排障"],
+        ["kubectl logs -f <pod> -n <namespace>", "实时查看 Pod 日志（多容器时加 -c）", "Follow pod logs", "k8s 日志"],
+        ["kubectl logs --previous <pod> -n <namespace>", "查看上一次崩溃前的日志", "Logs from the previous crashed container", "k8s 日志 崩溃 crashloop"],
+        ["kubectl exec -it <pod> -n <namespace> -- sh", "进入 Pod", "Open a shell in a pod", "k8s 进入 exec"],
+        ["kubectl get events -A --sort-by=.lastTimestamp", "按时间查看集群事件", "Cluster events sorted by time", "k8s 事件"],
+        ["kubectl get svc,ingress -A", "列出 Service 和 Ingress", "List services and ingresses", "k8s 服务"],
+        ["kubectl config get-contexts", "列出集群上下文", "List contexts", "k8s 集群 context"],
+        ["kubectl config use-context <context>", "切换集群", "Switch context", "k8s 集群 context"],
+        ["kubectl rollout restart deployment/<name> -n <namespace>", "滚动重启 Deployment", "Rolling restart a deployment", "k8s 重启"],
+        ["kubectl scale deployment/<name> --replicas=3 -n <namespace>", "调整副本数", "Scale a deployment", "k8s 扩容"],
+        ["kubectl top pods -n <namespace>", "Pod 的 CPU 和内存占用（需要 metrics-server）", "Pod CPU/memory usage", "k8s 性能"],
+        ["kubectl port-forward svc/<service> 8080:80 -n <namespace>", "把 Service 端口转发到本机", "Port-forward a service locally", "k8s 端口转发"],
+        ["kubectl apply -f <file>.yaml", "应用配置文件", "Apply a manifest", "k8s 部署"]
+      ]
+    },
+    {
+      "cat": "其他 Misc",
+      "items": [
+        ["python -m http.server 8000", "在当前目录起一个临时 HTTP 文件服务（Linux / macOS 可能要用 python3）", "Serve the current folder over HTTP", "http 文件 共享 python"],
+        ["python -m json.tool <file>.json", "格式化 JSON", "Pretty-print JSON", "json 格式化 python"]
+      ]
+    }
+  ]
+}

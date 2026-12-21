@@ -1,0 +1,18 @@
+node_modules/
+dist/
+
+# 开发时用的文件，不公开（对外说明在 README.md）
+/security.md
+/CLAUDE.md
+/log.md
+.claude/
+
+# 密钥和证书：代码签名证书一旦外泄，别人就能用你的名义签恶意程序
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+
+*.log

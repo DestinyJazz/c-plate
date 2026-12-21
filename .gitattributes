@@ -1,0 +1,6 @@
+# 文本文件在仓库里统一用 LF 换行；图片按二进制处理
+* text=auto
+*.png binary
+*.gif binary
+*.ico binary
+*.icns binary

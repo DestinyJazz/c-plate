@@ -1,0 +1,168 @@
+{
+  "platforms": ["linux"],
+  "groups": [
+    {
+      "cat": "网络 Network",
+      "items": [
+        ["ip -br a", "简洁列出各网卡的状态和 IP", "Brief list of interfaces and addresses", "ip 网卡 地址"],
+        ["ip a", "查看所有网卡的详细地址信息", "Show all interface addresses", "ip 网卡 地址 ifconfig"],
+        ["ip route", "查看路由表", "Show the routing table", "路由 route 网关"],
+        ["ip route get <ip>", "查看访问某个 IP 会走哪个网卡和网关", "Show which route/interface is used for an IP", "路由 route"],
+        ["ip route add <network>/<prefix> via <gateway>", "临时添加静态路由（重启后失效）", "Add a static route (non-persistent)", "路由 静态 route"],
+        ["ip addr add <ip>/<prefix> dev <iface>", "给网卡临时加一个 IP", "Add an IP address to an interface", "ip 地址"],
+        ["ip link set <iface> up", "启用网卡（down 为禁用）", "Bring an interface up", "网卡 启用"],
+        ["ip neigh", "查看 ARP / 邻居表", "Show the ARP / neighbor table", "arp mac"],
+        ["ip -s link show <iface>", "网卡收发包、错误、丢包统计", "Interface packet/error/drop counters", "丢包 错误 统计"],
+        ["hostname -I", "列出本机所有 IP", "List all host IP addresses", "ip 地址"],
+        ["ss -tulpn", "查看监听端口及进程（加 sudo 才能看到全部进程）", "List listening TCP/UDP ports with processes", "端口 监听 port listen netstat"],
+        ["ss -tanp state established", "查看已建立的 TCP 连接", "Show established TCP connections", "连接 tcp"],
+        ["ss -s", "连接数统计汇总", "Socket summary statistics", "连接 统计"],
+        ["netstat -tulpn", "查看监听端口（旧系统，需要 net-tools）", "List listening ports (net-tools)", "端口 监听 port"],
+        ["ping -M do -s 1472 <host>", "测试 MTU：禁止分片，1472+28=1500", "Test path MTU with Don't Fragment set", "mtu 分片 df"],
+        ["tracepath -n <host>", "路由跟踪，同时探测路径 MTU", "Trace route and discover path MTU", "路由 mtu traceroute"],
+        ["mtr -rwc 100 <host>", "持续路由跟踪，生成每一跳的丢包报告", "Per-hop loss/latency report", "丢包 路由 mtr"],
+        ["resolvectl status", "查看 systemd-resolved 当前使用的 DNS", "Show DNS servers used by systemd-resolved", "dns"],
+        ["resolvectl flush-caches", "清除 DNS 缓存", "Flush the DNS cache", "dns 缓存"],
+        ["cat /etc/resolv.conf", "查看 DNS 配置", "Show resolver configuration", "dns"],
+        ["nmcli device status", "查看网卡和连接状态（NetworkManager）", "Show device status (NetworkManager)", "网卡 nmcli"],
+        ["nmcli connection show", "列出网络连接配置", "List connection profiles", "网卡 nmcli"],
+        ["nmcli connection up <name>", "激活网络连接", "Activate a connection", "网卡 nmcli"],
+        ["nmcli connection modify <name> ipv4.method manual ipv4.addresses <ip>/<prefix> ipv4.gateway <gateway> ipv4.dns <dns>", "设置静态 IP（再执行 connection up 生效）", "Configure a static IPv4 address", "静态ip nmcli", "⚠ 远程改 IP 会断线", "⚠ Changing the IP remotely will disconnect you"],
+        ["ethtool <iface>", "查看网卡速率、双工、链路状态", "Show NIC speed, duplex and link", "网卡 速率 双工"],
+        ["sysctl net.ipv4.ip_forward", "查看是否开启 IP 转发", "Check whether IP forwarding is on", "转发 forward"],
+        ["iperf3 -c <server>", "带宽测试（对端先运行 iperf3 -s）", "Bandwidth test against an iperf3 server", "带宽 测速 iperf"],
+        ["tcpdump -i any -nn host <ip> and port <port>", "抓取指定主机和端口的包", "Capture traffic for a host and port", "抓包 tcpdump capture"],
+        ["tcpdump -i <iface> -nn -s 0 -w /tmp/cap.pcap", "抓包保存成文件（用 Wireshark 打开）", "Capture to a pcap file", "抓包 tcpdump pcap"],
+        ["tcpdump -nn -r /tmp/cap.pcap", "读取 pcap 文件", "Read a pcap file", "抓包 tcpdump pcap"],
+        ["timeout 3 bash -c '</dev/tcp/<host>/<port>' && echo open || echo closed", "没有 nc 和 telnet 时测试端口", "Test a TCP port with pure bash", "端口 连通 telnet"]
+      ]
+    },
+    {
+      "cat": "防火墙 Firewall",
+      "items": [
+        ["iptables -L -n -v --line-numbers", "查看 iptables 规则（带序号和计数）", "List iptables rules with counters", "防火墙 iptables 规则"],
+        ["iptables -t nat -L -n -v", "查看 NAT 规则", "List NAT rules", "防火墙 nat iptables"],
+        ["iptables -I INPUT -p tcp --dport <port> -j ACCEPT", "临时放行入站端口", "Allow an inbound TCP port", "防火墙 端口 iptables"],
+        ["iptables-save > /root/iptables.bak", "备份 iptables 规则", "Back up iptables rules", "防火墙 备份 iptables"],
+        ["nft list ruleset", "查看 nftables 全部规则", "List the nftables ruleset", "防火墙 nftables"],
+        ["ufw status verbose", "查看 ufw 状态和规则（Ubuntu）", "Show ufw status and rules", "防火墙 ufw"],
+        ["ufw allow <port>/tcp", "ufw 放行端口", "Allow a port with ufw", "防火墙 ufw 端口"],
+        ["firewall-cmd --list-all", "查看 firewalld 当前区域配置（RHEL/CentOS）", "Show the active firewalld zone", "防火墙 firewalld"],
+        ["firewall-cmd --permanent --add-port=<port>/tcp && firewall-cmd --reload", "firewalld 永久放行端口", "Open a port permanently in firewalld", "防火墙 firewalld 端口"],
+        ["getenforce", "查看 SELinux 状态", "Show the SELinux mode", "selinux"],
+        ["setenforce 0", "临时把 SELinux 设为 Permissive（重启后恢复）", "Set SELinux to permissive until reboot", "selinux", "⚠ 排障完记得 setenforce 1", "⚠ Run setenforce 1 when done"]
+      ]
+    },
+    {
+      "cat": "系统信息 System",
+      "items": [
+        ["cat /etc/os-release", "查看发行版和版本", "Show distribution and version", "版本 发行版 os"],
+        ["hostnamectl", "主机名、系统、内核、虚拟化类型", "Hostname, OS, kernel, virtualization", "主机名 版本"],
+        ["hostnamectl set-hostname <name>", "修改主机名", "Set the hostname", "主机名"],
+        ["lscpu", "CPU 信息", "CPU information", "cpu"],
+        ["nproc", "CPU 核数", "Number of CPU cores", "cpu 核数"],
+        ["free -h", "内存使用情况", "Memory usage", "内存 memory"],
+        ["lspci", "列出 PCI 设备（网卡、显卡等）", "List PCI devices", "硬件 网卡"],
+        ["lsusb", "列出 USB 设备", "List USB devices", "硬件 usb"],
+        ["dmidecode -t system", "序列号、厂商、型号（需要 root）", "Serial number, vendor, model", "序列号 sn 型号"],
+        ["dmesg -T --level=err,warn", "内核错误和警告（带可读时间）", "Kernel errors and warnings", "内核 错误 日志"],
+        ["vmstat 1 5", "CPU、内存、IO、上下文切换，每秒刷新 5 次", "CPU/memory/IO stats every second", "性能 cpu 内存"],
+        ["iostat -xz 1", "磁盘 IO 使用率（sysstat 包）", "Extended disk I/O statistics", "磁盘 io 性能"],
+        ["timedatectl", "时间、时区、NTP 同步状态", "Time, time zone and NTP status", "时间 时区 ntp"],
+        ["timedatectl set-timezone Asia/Shanghai", "设置时区", "Set the time zone", "时区 timezone"],
+        ["chronyc tracking", "查看 chrony 时间同步详情", "Show chrony sync status", "时间 ntp chrony"],
+        ["last reboot | head", "最近的重启记录", "Recent reboots", "重启 开机"],
+        ["who -b", "上次开机时间", "Last boot time", "开机 启动"]
+      ]
+    },
+    {
+      "cat": "进程与服务 Process",
+      "items": [
+        ["ps aux --sort=-%cpu | head", "CPU 占用最高的进程", "Top processes by CPU", "进程 cpu 占用"],
+        ["ps aux --sort=-%mem | head", "内存占用最高的进程", "Top processes by memory", "进程 内存 占用"],
+        ["ps aufx", "以树状显示所有进程的父子关系（同 ps auxf）", "Show all processes as a forest (parent/child tree)", "进程 树 父子 子进程 pstree auxf"],
+        ["pgrep -a <name>", "按名称查找进程（显示完整命令行）", "Find processes by name", "进程 查找"],
+        ["lsof +L1", "已删除但仍被进程占用的文件（df 满了但 du 找不到时）", "Deleted files still held open", "磁盘 空间 删除 文件"],
+        ["systemctl status <service>", "查看服务状态和最近日志", "Show service status", "服务 systemd service"],
+        ["systemctl restart <service>", "重启服务", "Restart a service", "服务 重启 systemd"],
+        ["systemctl enable --now <service>", "设置开机启动并立即启动", "Enable and start a service", "服务 开机 systemd"],
+        ["systemctl disable --now <service>", "取消开机启动并立即停止", "Disable and stop a service", "服务 systemd"],
+        ["systemctl list-units --type=service --state=running", "列出运行中的服务", "List running services", "服务 systemd"],
+        ["systemctl --failed", "列出启动失败的服务", "List failed units", "服务 失败 systemd"],
+        ["systemctl daemon-reload", "修改 unit 文件后重新加载", "Reload unit files", "服务 systemd"],
+        ["systemctl list-timers", "列出 systemd 定时任务", "List systemd timers", "定时 计划任务"],
+        ["strace -fp <pid>", "跟踪进程的系统调用（排查卡住）", "Trace system calls of a process", "调试 strace"],
+        ["watch -n 1 '<command>'", "每秒重复执行命令并刷新显示", "Re-run a command every second", "监控 刷新"],
+        ["shutdown -r +5", "5 分钟后重启（shutdown -c 取消）", "Reboot in 5 minutes", "重启 reboot"],
+        ["shutdown -h now", "立即关机", "Power off now", "关机", "⚠ 远程关机后就连不上了", "⚠ You can't reconnect after a remote shutdown"]
+      ]
+    },
+    {
+      "cat": "日志 Logs",
+      "items": [
+        ["journalctl -u <service> -f", "实时查看某个服务的日志", "Follow a service's logs", "日志 journal"],
+        ["journalctl -u <service> --since \"1 hour ago\"", "查看服务最近 1 小时的日志", "Service logs from the last hour", "日志 journal"],
+        ["journalctl -p err -b", "本次开机以来的错误日志", "Errors since this boot", "日志 错误 journal"],
+        ["journalctl -b -1 -e", "上一次开机的日志（排查异常重启）", "Logs from the previous boot", "日志 重启 journal"],
+        ["journalctl --disk-usage", "journal 日志占用的空间", "Journal disk usage", "日志 空间"],
+        ["journalctl --vacuum-size=500M", "把 journal 日志压缩到 500M 以内", "Shrink the journal to 500 MB", "日志 清理 空间"],
+        ["tail -f /var/log/syslog", "实时查看系统日志（Debian/Ubuntu）", "Follow syslog (Debian/Ubuntu)", "日志 syslog"],
+        ["tail -f /var/log/messages", "实时查看系统日志（RHEL/CentOS）", "Follow messages (RHEL/CentOS)", "日志 messages"],
+        ["grep -i \"failed\" /var/log/auth.log", "SSH 登录失败记录（RHEL 系是 /var/log/secure）", "Failed SSH logins", "日志 登录失败 ssh"],
+        ["lastb -n 20", "最近的登录失败记录", "Recent failed logins", "登录失败 日志"]
+      ]
+    },
+    {
+      "cat": "文件 Files",
+      "items": [
+        ["du -h --max-depth=1 <dir> | sort -h", "按目录统计占用空间，从小到大排序", "Disk usage per subdirectory, sorted", "空间 磁盘 du"],
+        ["sed -i 's/<old>/<new>/g' <file>", "直接替换文件里的文本（GNU sed）", "In-place text replacement (GNU sed)", "替换 sed"],
+        ["stat <file>", "文件详情（权限、时间、inode）", "File details", "文件 权限 时间"],
+        ["readlink -f <path>", "解析软链接，得到真实绝对路径", "Resolve a symlink to its absolute path", "链接 路径"],
+        ["sha256sum <file>", "计算 SHA256", "Compute SHA256", "hash 校验 sha256"],
+        ["md5sum <file>", "计算 MD5", "Compute MD5", "hash 校验 md5"]
+      ]
+    },
+    {
+      "cat": "磁盘 Disk",
+      "items": [
+        ["lsblk -f", "列出块设备、文件系统和挂载点", "List block devices with filesystems", "磁盘 分区 挂载"],
+        ["blkid", "查看分区的 UUID 和类型", "Show partition UUIDs and types", "磁盘 uuid"],
+        ["fdisk -l", "列出磁盘分区表", "List partition tables", "磁盘 分区"],
+        ["mount -a", "挂载 /etc/fstab 里的所有条目（改完 fstab 先用它测试）", "Mount everything in /etc/fstab", "挂载 fstab"],
+        ["cat /etc/fstab", "查看开机挂载配置", "Show the fstab", "挂载 fstab"],
+        ["ncdu /", "交互式查看哪个目录最占空间", "Interactive disk usage browser", "空间 磁盘"]
+      ]
+    },
+    {
+      "cat": "软件包 Packages",
+      "items": [
+        ["apt update && apt upgrade -y", "更新软件源并升级（Debian/Ubuntu）", "Update and upgrade packages (apt)", "更新 升级 apt"],
+        ["apt install <pkg>", "安装软件（apt）", "Install a package (apt)", "安装 apt"],
+        ["apt remove <pkg>", "卸载软件（apt）", "Remove a package (apt)", "卸载 apt"],
+        ["apt search <keyword>", "搜索软件（apt）", "Search packages (apt)", "搜索 apt"],
+        ["apt list --installed | grep <pkg>", "查看是否已安装（apt）", "Check whether a package is installed", "已安装 apt"],
+        ["dpkg -i <file>.deb", "安装本地 deb 包", "Install a local .deb", "安装 deb"],
+        ["dpkg -L <pkg>", "列出某个包安装了哪些文件", "List files installed by a package", "文件 deb"],
+        ["dnf install <pkg>", "安装软件（RHEL/CentOS 8+，旧系统用 yum）", "Install a package (dnf)", "安装 dnf yum"],
+        ["dnf update", "升级所有软件（dnf）", "Update all packages (dnf)", "更新 升级 dnf yum"],
+        ["dnf provides '*/<command>'", "查哪个包提供某个命令", "Find which package provides a command", "查找 dnf yum"],
+        ["rpm -qa | grep <pkg>", "查看已安装的 rpm 包", "Query installed rpm packages", "已安装 rpm"],
+        ["rpm -ivh <file>.rpm", "安装本地 rpm 包", "Install a local .rpm", "安装 rpm"],
+        ["rpm -qf <file>", "查某个文件属于哪个包", "Find which package owns a file", "查找 rpm"]
+      ]
+    },
+    {
+      "cat": "用户与权限 Users",
+      "items": [
+        ["useradd -m -s /bin/bash <user>", "新建用户并创建家目录", "Create a user with a home directory", "用户 新建"],
+        ["passwd <user>", "修改用户密码", "Change a user's password", "用户 密码"],
+        ["usermod -aG sudo <user>", "加入 sudo 组（RHEL 系用 wheel）", "Add a user to the sudo group", "用户 sudo 管理员"],
+        ["userdel -r <user>", "删除用户及家目录", "Delete a user and home directory", "用户 删除"],
+        ["getent passwd <user>", "查看用户信息（含 LDAP 等外部用户）", "Look up a user entry", "用户"],
+        ["chage -l <user>", "查看密码过期策略", "Show password aging info", "用户 密码 过期"],
+        ["visudo", "安全地编辑 sudoers", "Safely edit sudoers", "sudo 权限"]
+      ]
+    }
+  ]
+}

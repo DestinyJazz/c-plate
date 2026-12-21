@@ -1,0 +1,106 @@
+{
+  "platforms": ["linux", "macos"],
+  "groups": [
+    {
+      "cat": "网络 Network",
+      "items": [
+        ["ping -c 4 <host>", "ping 4 次后停止", "Ping 4 times", "连通 icmp"],
+        ["traceroute -n <host>", "路由跟踪，不做反向解析", "Trace route without DNS lookups", "路由 traceroute"],
+        ["dig <domain>", "DNS 查询", "DNS lookup", "dns 解析 域名"],
+        ["dig +short <domain>", "只显示解析结果", "Short DNS answer only", "dns 解析"],
+        ["dig @<dns-server> <domain>", "指定 DNS 服务器查询", "Query a specific DNS server", "dns 解析"],
+        ["dig <domain> MX", "查询 MX 记录（也可以换成 TXT、NS、CNAME）", "Query MX (or TXT/NS/CNAME) records", "dns mx txt"],
+        ["dig -x <ip>", "反向解析 IP", "Reverse DNS lookup", "dns 反向 ptr"],
+        ["nc -zv <host> <port>", "测试 TCP 端口是否可达", "Test a TCP port", "端口 连通 telnet nc"],
+        ["nc -l <port>", "临时监听一个端口（配合对端 nc 测试连通）", "Listen on a port for testing", "端口 监听 nc"],
+        ["curl -o /dev/null -s -w 'dns:%{time_namelookup} connect:%{time_connect} tls:%{time_appconnect} total:%{time_total}\\n' https://<host>", "测量 DNS、TCP、TLS 各阶段耗时", "Measure DNS/TCP/TLS/total timing", "http 延迟 慢 timing curl"]
+      ]
+    },
+    {
+      "cat": "进程与服务 Process",
+      "items": [
+        ["ps aux | grep <name>", "查找进程", "Find a process", "进程 查找"],
+        ["top", "实时查看进程和资源占用", "Live process monitor", "进程 cpu 内存"],
+        ["htop", "更好用的 top（需要安装）", "Interactive process viewer", "进程 cpu 内存"],
+        ["kill <pid>", "结束进程（先礼后兵）", "Terminate a process gracefully", "进程 结束 kill"],
+        ["kill -9 <pid>", "强制结束进程", "Force-kill a process", "进程 结束 kill"],
+        ["pkill -f <pattern>", "按命令行匹配结束进程", "Kill processes matching a pattern", "进程 结束 kill"],
+        ["lsof -i :<port>", "查看占用某端口的进程", "Find the process using a port", "端口 占用 进程"],
+        ["uptime", "运行时长和负载", "Uptime and load average", "负载 load 开机"],
+        ["uname -a", "内核版本和架构", "Kernel version and architecture", "内核 版本"],
+        ["nohup <command> > out.log 2>&1 &", "后台运行，退出终端后不中断", "Run in background, immune to hangups", "后台 nohup"],
+        ["crontab -l", "查看当前用户的定时任务", "List the user's cron jobs", "定时 计划任务 cron"],
+        ["crontab -e", "编辑当前用户的定时任务", "Edit the user's cron jobs", "定时 计划任务 cron"]
+      ]
+    },
+    {
+      "cat": "文件 Files",
+      "items": [
+        ["ls -lah", "列出文件（含隐藏文件，大小易读）", "List files including hidden, human sizes", "列表 ls"],
+        ["ls -lt | head", "最近修改的文件", "Most recently modified files", "最近 修改"],
+        ["find <dir> -name \"*.log\" -mtime -1", "查找 1 天内修改过的日志文件", "Find .log files modified in the last day", "查找 find"],
+        ["find <dir> -type f -size +100M", "查找大于 100M 的文件", "Find files larger than 100 MB", "大文件 查找 空间"],
+        ["find / -xdev -type f -size +500M 2>/dev/null", "在根分区找大于 500M 的文件", "Find >500 MB files on the root filesystem", "大文件 空间"],
+        ["du -sh * | sort -h", "当前目录下各项的大小，排序", "Size of each item here, sorted", "空间 du"],
+        ["df -h", "各分区使用率", "Filesystem usage", "空间 磁盘 df"],
+        ["df -i", "inode 使用率（文件太多也会导致写不进去）", "Inode usage", "inode 空间"],
+        ["tail -f <file>", "实时跟踪文件末尾", "Follow the end of a file", "日志 tail 实时"],
+        ["tail -n 200 <file>", "显示最后 200 行", "Show the last 200 lines", "日志 tail"],
+        ["less +F <file>", "跟踪模式查看日志，Ctrl+C 后可以上下翻", "Follow mode in less", "日志 less"],
+        ["cp -a <src> <dst>", "复制并保留权限、时间、链接", "Copy preserving attributes", "复制 copy"],
+        ["rm -rf <dir>", "强制删除目录", "Force-remove a directory", "删除", "⚠ 不可恢复，先确认路径", "⚠ Irreversible; double-check the path"],
+        ["ln -s <target> <link>", "创建软链接", "Create a symlink", "链接 symlink"],
+        ["chmod +x <file>", "添加执行权限", "Make a file executable", "权限 chmod"],
+        ["chmod 755 <path>", "rwxr-xr-x 权限", "Set mode 755", "权限 chmod"],
+        ["chown -R <user>:<group> <path>", "递归修改属主", "Change ownership recursively", "权限 属主 chown"],
+        ["tar -czvf <name>.tar.gz <dir>", "打包压缩", "Create a .tar.gz", "压缩 打包 tar"],
+        ["tar -xzvf <file>.tar.gz -C <dir>", "解压到指定目录", "Extract a .tar.gz into a directory", "解压 tar"],
+        ["tar -tzvf <file>.tar.gz", "查看压缩包内容", "List .tar.gz contents", "tar 查看"],
+        ["zip -r <name>.zip <dir>", "压缩成 zip", "Create a zip archive", "压缩 zip"],
+        ["unzip <file>.zip -d <dir>", "解压 zip", "Extract a zip archive", "解压 zip"],
+        ["file <file>", "判断文件类型", "Detect a file's type", "文件 类型"],
+        ["which <command>", "命令所在路径", "Show a command's path", "路径 which"],
+        ["<command> | tee out.log", "输出同时显示和写入文件", "Show output and save it to a file", "输出 日志 tee"]
+      ]
+    },
+    {
+      "cat": "文本处理 Text",
+      "items": [
+        ["grep -rni \"<text>\" <dir>", "递归搜索文本（忽略大小写，显示行号）", "Recursive case-insensitive search with line numbers", "搜索 grep 查找"],
+        ["grep -v \"<text>\" <file>", "排除包含某文本的行", "Exclude matching lines", "过滤 grep"],
+        ["grep -E \"error|fail\" <file>", "匹配多个关键词", "Match multiple patterns", "搜索 grep 正则"],
+        ["grep -C 5 \"<text>\" <file>", "显示匹配行前后各 5 行", "Show 5 lines of context", "搜索 grep 上下文"],
+        ["awk '{print $1}' <file>", "取第一列", "Print the first column", "列 awk"],
+        ["sort | uniq -c | sort -nr", "统计重复次数并按次数排序（接在管道后面）", "Count duplicates, most frequent first", "统计 排序 去重"],
+        ["cut -d: -f1 /etc/passwd", "按分隔符取字段", "Cut fields by delimiter", "列 字段 cut"],
+        ["wc -l <file>", "统计行数", "Count lines", "行数 统计"],
+        ["sed -n '100,200p' <file>", "显示第 100 到 200 行", "Print lines 100–200", "行 sed"],
+        ["diff -u <a> <b>", "比较两个文件", "Unified diff of two files", "对比 比较 diff"],
+        ["column -t", "把输出对齐成表格（接在管道后面）", "Align output into columns", "格式 表格"],
+        ["jq '.' <file>.json", "格式化 JSON（需要安装 jq）", "Pretty-print JSON", "json 格式化"],
+        ["base64 -d <<< '<text>'", "Base64 解码", "Decode Base64", "base64 解码"]
+      ]
+    },
+    {
+      "cat": "用户与权限 Users",
+      "items": [
+        ["id", "当前用户的 UID、GID 和所属组", "Current user's UID, GID and groups", "用户 组"],
+        ["sudo -i", "切换到 root 交互 shell", "Open a root login shell", "root 提权 sudo"],
+        ["sudo -l", "查看当前用户能 sudo 执行什么", "List allowed sudo commands", "sudo 权限"],
+        ["su - <user>", "切换到其他用户（加载对方环境）", "Switch user with login environment", "用户 切换"],
+        ["last -n 20", "最近 20 次登录记录", "Last 20 logins", "登录 记录"],
+        ["w", "当前登录用户和他们在做什么", "Who is logged in and what they're doing", "登录 会话"]
+      ]
+    },
+    {
+      "cat": "远程 Remote",
+      "items": [
+        ["ssh-copy-id <user>@<host>", "把公钥拷到服务器，实现免密登录", "Install your public key on a server", "ssh 免密 公钥"],
+        ["tmux new -s <name>", "新建 tmux 会话（SSH 断了程序也不会停）", "Start a named tmux session", "tmux 会话 断线"],
+        ["tmux attach -t <name>", "重新连上 tmux 会话", "Re-attach to a tmux session", "tmux 会话"],
+        ["tmux ls", "列出 tmux 会话", "List tmux sessions", "tmux 会话"],
+        ["screen -S <name>", "新建 screen 会话（Ctrl+A D 离开，screen -r 恢复）", "Start a named screen session", "screen 会话 断线"]
+      ]
+    }
+  ]
+}

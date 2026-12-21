@@ -1,0 +1,133 @@
+{
+  "platforms": ["macos"],
+  "groups": [
+    {
+      "cat": "网络 Network",
+      "items": [
+        ["ipconfig getifaddr en0", "查看 en0 的 IP（通常是 Wi-Fi）", "Show the IP of en0", "ip 地址"],
+        ["ifconfig", "查看所有网卡信息", "Show all interfaces", "ip 网卡 mac"],
+        ["networksetup -listallhardwareports", "列出网卡和对应的设备名（en0 / en1…）", "Map network services to devices", "网卡 设备"],
+        ["networksetup -getdnsservers Wi-Fi", "查看 Wi-Fi 的 DNS 设置", "Show DNS servers for Wi-Fi", "dns"],
+        ["networksetup -setdnsservers Wi-Fi <dns1> <dns2>", "设置 DNS（填 Empty 表示恢复自动）", "Set DNS servers (Empty = automatic)", "dns"],
+        ["sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder", "清除 DNS 缓存", "Flush the DNS cache", "dns 缓存"],
+        ["scutil --dns", "查看实际生效的 DNS 解析配置", "Show the effective DNS configuration", "dns"],
+        ["scutil --proxy", "查看系统代理设置", "Show system proxy settings", "代理 proxy"],
+        ["netstat -rn", "查看路由表", "Show the routing table", "路由 route"],
+        ["route -n get default", "查看默认网关和出口网卡", "Show the default gateway and interface", "网关 路由"],
+        ["lsof -nP -iTCP -sTCP:LISTEN", "列出监听端口及进程", "List listening TCP ports with processes", "端口 监听 listen"],
+        ["arp -a", "查看 ARP 表", "Show the ARP table", "arp mac"],
+        ["ping -D -s 1472 <host>", "测试 MTU：禁止分片", "Test path MTU with Don't Fragment set", "mtu 分片 df"],
+        ["sudo tcpdump -i en0 -nn host <ip> and port <port>", "抓取指定主机和端口的包", "Capture traffic for a host and port", "抓包 tcpdump"],
+        ["sudo tcpdump -i en0 -nn -w ~/Desktop/cap.pcap", "抓包保存到桌面", "Capture to a pcap file on the Desktop", "抓包 tcpdump pcap"],
+        ["networkQuality", "测速（上下行带宽、响应性），macOS 12+", "Built-in network speed test", "测速 带宽"],
+        ["sudo wdutil info", "查看 Wi-Fi 详细信息（信道、信号、噪声）", "Detailed Wi-Fi diagnostics", "wifi 无线 信号"]
+      ]
+    },
+    {
+      "cat": "防火墙 Firewall",
+      "items": [
+        ["/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate", "查看 macOS 应用防火墙是否开启", "Show application firewall state", "防火墙 firewall"],
+        ["sudo pfctl -s rules", "查看 pf 防火墙规则", "Show pf rules", "防火墙 pf"],
+        ["sudo pfctl -s info", "查看 pf 状态和统计", "Show pf status", "防火墙 pf"]
+      ]
+    },
+    {
+      "cat": "系统信息 System",
+      "items": [
+        ["sw_vers", "macOS 版本", "macOS version", "版本 version"],
+        ["system_profiler SPHardwareDataType", "机型、芯片、内存、序列号", "Model, chip, memory, serial number", "序列号 型号 硬件 sn"],
+        ["sysctl -n machdep.cpu.brand_string", "CPU 型号", "CPU model", "cpu"],
+        ["vm_stat", "内存页统计", "Virtual memory statistics", "内存 memory"],
+        ["memory_pressure", "内存压力状态", "Memory pressure status", "内存 memory"],
+        ["pmset -g batt", "电池电量和充电状态", "Battery status", "电池 battery"],
+        ["caffeinate -d", "临时阻止显示器休眠（Ctrl+C 结束）", "Prevent display sleep temporarily", "休眠 屏幕"],
+        ["softwareupdate -l", "列出可用的系统更新", "List available software updates", "更新 升级"],
+        ["sudo softwareupdate -ia", "安装所有可用更新", "Install all available updates", "更新 升级"],
+        ["csrutil status", "SIP 系统完整性保护状态", "System Integrity Protection status", "sip 安全"],
+        ["spctl --status", "Gatekeeper 状态", "Gatekeeper status", "gatekeeper 安全"],
+        ["fdesetup status", "FileVault 加密状态", "FileVault status", "filevault 加密"],
+        ["sudo profiles status -type enrollment", "查看 MDM 注册状态", "Show MDM enrollment status", "mdm 管理"],
+        ["scutil --get ComputerName", "查看电脑名称", "Show the computer name", "主机名 计算机名"],
+        ["sudo scutil --set HostName <name>", "修改主机名", "Set the hostname", "主机名"],
+        ["sudo shutdown -r now", "立即重启", "Restart now", "重启 reboot", "⚠ 远程时先确认客户同意", "⚠ Get the customer's OK first when working remotely"]
+      ]
+    },
+    {
+      "cat": "进程与服务 Process",
+      "items": [
+        ["top -o cpu", "按 CPU 排序查看进程", "Processes sorted by CPU", "进程 cpu"],
+        ["launchctl list | grep <name>", "查找 launchd 服务", "Find a launchd job", "服务 launchd"],
+        ["sudo launchctl kickstart -k system/<label>", "重启系统级 launchd 服务", "Restart a system launchd service", "服务 重启 launchd"],
+        ["killall Finder", "重启访达", "Restart Finder", "finder 重启"],
+        ["killall Dock", "重启 Dock", "Restart the Dock", "dock 重启"],
+        ["open -a \"Activity Monitor\"", "打开活动监视器", "Open Activity Monitor", "进程 活动监视器"]
+      ]
+    },
+    {
+      "cat": "日志 Logs",
+      "items": [
+        ["log show --last 1h --predicate 'eventMessage contains \"error\"'", "最近 1 小时包含 error 的日志", "Logs containing 'error' in the last hour", "日志 错误"],
+        ["log stream --predicate 'process == \"<name>\"'", "实时查看某个进程的日志", "Stream logs for a process", "日志 实时"],
+        ["log show --last 10m --style syslog", "最近 10 分钟日志（syslog 格式）", "Last 10 minutes in syslog style", "日志"],
+        ["sudo log collect --last 1h", "收集最近 1 小时的日志包（发给厂商分析）", "Collect a log archive for the last hour", "日志 收集 导出"]
+      ]
+    },
+    {
+      "cat": "文件 Files",
+      "items": [
+        ["open .", "在访达里打开当前目录", "Open the current folder in Finder", "finder 访达"],
+        ["open -a \"<App>\" <file>", "用指定程序打开文件", "Open a file with a specific app", "打开 应用"],
+        ["pbcopy < <file>", "把文件内容复制到剪贴板", "Copy a file's contents to the clipboard", "剪贴板 复制"],
+        ["pbpaste > <file>", "把剪贴板内容存成文件", "Save the clipboard to a file", "剪贴板 粘贴"],
+        ["mdfind -name <name>", "用 Spotlight 索引按文件名查找", "Find files by name via Spotlight", "查找 spotlight"],
+        ["xattr -dr com.apple.quarantine \"/Applications/<App>.app\"", "去掉“已损坏，无法打开”的隔离属性", "Remove the quarantine attribute", "隔离 无法打开 损坏 gatekeeper"],
+        ["defaults write com.apple.finder AppleShowAllFiles -bool true && killall Finder", "访达显示隐藏文件（也可以按 Cmd+Shift+.）", "Show hidden files in Finder", "隐藏文件 finder"],
+        ["sed -i '' 's/<old>/<new>/g' <file>", "直接替换文件里的文本（macOS 的 sed 要加 ''）", "In-place text replacement (BSD sed)", "替换 sed"],
+        ["shasum -a 256 <file>", "计算 SHA256", "Compute SHA256", "hash 校验 sha256"],
+        ["md5 <file>", "计算 MD5", "Compute MD5", "hash 校验 md5"],
+        ["ditto -c -k --keepParent <dir> <name>.zip", "压缩成 zip（保留 macOS 元数据）", "Zip a folder preserving metadata", "压缩 zip"],
+        ["hdiutil attach <file>.dmg", "挂载 dmg", "Mount a disk image", "dmg 挂载"],
+        ["plutil -p <file>.plist", "以可读格式查看 plist", "Print a plist readably", "plist 配置"]
+      ]
+    },
+    {
+      "cat": "磁盘 Disk",
+      "items": [
+        ["diskutil list", "列出磁盘和分区", "List disks and partitions", "磁盘 分区"],
+        ["diskutil info /", "查看系统盘信息", "Show info for the boot volume", "磁盘"],
+        ["diskutil verifyVolume /", "校验系统卷", "Verify the boot volume", "磁盘 修复"],
+        ["tmutil listlocalsnapshots /", "列出 Time Machine 本地快照（会占空间）", "List local Time Machine snapshots", "快照 空间 time machine"]
+      ]
+    },
+    {
+      "cat": "软件包 Packages",
+      "items": [
+        ["brew install <pkg>", "用 Homebrew 安装软件", "Install with Homebrew", "安装 brew"],
+        ["brew upgrade", "升级所有 Homebrew 软件", "Upgrade all Homebrew packages", "升级 更新 brew"],
+        ["brew list", "列出已安装的 Homebrew 软件", "List installed formulae/casks", "已安装 brew"],
+        ["brew search <name>", "搜索 Homebrew 软件", "Search Homebrew", "搜索 brew"],
+        ["brew services list", "列出 Homebrew 管理的服务", "List Homebrew services", "服务 brew"],
+        ["brew cleanup", "清理旧版本和缓存", "Remove old versions and caches", "清理 brew"],
+        ["xcode-select --install", "安装命令行开发工具（git、make 等）", "Install Command Line Tools", "xcode git 开发"],
+        ["pkgutil --pkgs | grep <name>", "查看通过 pkg 安装的软件包", "List installed pkg receipts", "已安装 pkg"],
+        ["sudo installer -pkg <file>.pkg -target /", "命令行安装 pkg", "Install a .pkg from the command line", "安装 pkg"]
+      ]
+    },
+    {
+      "cat": "用户与权限 Users",
+      "items": [
+        ["dscl . list /Users | grep -v '^_'", "列出本地用户（排除系统账户）", "List local (non-system) users", "用户"],
+        ["dseditgroup -o checkmember -m <user> admin", "检查用户是不是管理员", "Check admin group membership", "管理员 admin"]
+      ]
+    },
+    {
+      "cat": "安全与证书 Security",
+      "items": [
+        ["security find-certificate -a -c \"<name>\" -p", "在钥匙串里按名称查找证书（PEM 输出）", "Find certificates by name in keychains", "证书 钥匙串"],
+        ["sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain <cert>.cer", "把根证书导入系统钥匙串并信任（比如防火墙 SSL 解密用的 CA）", "Trust a root CA system-wide (e.g. SSL inspection CA)", "证书 根证书 ca ssl解密"],
+        ["codesign -dv --verbose=4 \"/Applications/<App>.app\"", "查看应用签名信息", "Show an app's code signature", "签名 codesign"],
+        ["spctl -a -vv \"/Applications/<App>.app\"", "检查 Gatekeeper 是否放行某个应用", "Assess an app with Gatekeeper", "gatekeeper 签名"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "platforms": ["windows"],
+  "groups": [
+    {
+      "cat": "网络 Network",
+      "shell": "cmd",
+      "items": [
+        ["ipconfig /all", "查看所有网卡的 IP、掩码、网关、DNS、MAC、DHCP 信息", "Show full IP configuration for all adapters", "ip dns mac 网卡 网关 dhcp"],
+        ["ipconfig /flushdns", "清除本机 DNS 缓存", "Flush the DNS resolver cache", "dns 缓存 cache"],
+        ["ipconfig /displaydns", "显示本机 DNS 缓存内容", "Display the DNS resolver cache", "dns 缓存 cache"],
+        ["ipconfig /release && ipconfig /renew", "释放并重新获取 DHCP 地址", "Release and renew the DHCP lease", "dhcp ip 重新获取", "⚠ 远程操作时会短暂断线", "⚠ Briefly disconnects you when done remotely"],
+        ["ping -t <host>", "持续 ping，Ctrl+C 停止", "Ping continuously until stopped", "连通 icmp"],
+        ["ping -n 4 -f -l 1472 <host>", "测试 MTU：禁止分片，1472+28=1500，报“需要拆分数据包”就逐步调小", "Test path MTU with Don't Fragment set", "mtu 分片 df"],
+        ["tracert -d <host>", "路由跟踪，-d 不做反向解析，速度更快", "Trace route without reverse DNS lookups", "traceroute 路由 跳数"],
+        ["pathping -n <host>", "路由跟踪，并统计每一跳的丢包（耗时几分钟）", "Trace route with per-hop loss statistics", "丢包 路由 loss"],
+        ["nslookup <domain>", "DNS 查询（使用系统默认 DNS）", "Query DNS with the default server", "dns 解析 域名"],
+        ["nslookup <domain> <dns-server>", "指定 DNS 服务器查询", "Query DNS against a specific server", "dns 解析 域名"],
+        ["nslookup -type=mx <domain>", "查询 MX 记录（也可以换成 txt、ns、srv、cname）", "Query MX (or TXT/NS/SRV) records", "dns mx txt srv"],
+        ["netstat -ano", "列出所有连接、监听端口及 PID", "List all connections and listening ports with PID", "端口 连接 pid port"],
+        ["netstat -ano | findstr :<port>", "查看某个端口的连接及占用进程 PID", "Find connections on a given port", "端口 占用 port"],
+        ["netstat -ano | findstr LISTENING", "只看监听中的端口", "Show listening ports only", "端口 监听 listen"],
+        ["netstat -s", "协议统计（重传、错误等）", "Per-protocol statistics", "统计 重传"],
+        ["route print", "查看路由表", "Show the routing table", "路由 route"],
+        ["route -p add <network> mask <netmask> <gateway>", "添加永久静态路由", "Add a persistent static route", "路由 静态 route"],
+        ["route delete <network>", "删除路由", "Delete a route", "路由 route"],
+        ["arp -a", "查看 ARP 表", "Show the ARP cache", "arp mac"],
+        ["arp -d *", "清空 ARP 缓存（需要管理员）", "Clear the ARP cache (admin)", "arp mac"],
+        ["getmac /v", "查看各网卡的 MAC 地址", "Show MAC addresses of all adapters", "mac 网卡"],
+        ["netsh interface ip show config", "查看各接口 IP 配置", "Show IP configuration per interface", "ip 接口"],
+        ["netsh interface ip set address \"Ethernet\" static <ip> <mask> <gateway>", "设置静态 IP（接口名可在 ncpa.cpl 里看）", "Set a static IP address", "静态ip ip 地址", "⚠ 远程改 IP 会断线", "⚠ Changing the IP remotely will disconnect you"],
+        ["netsh interface ip set address \"Ethernet\" dhcp", "改回 DHCP 自动获取 IP", "Switch an interface back to DHCP", "dhcp ip"],
+        ["netsh interface ip set dns \"Ethernet\" static <dns-ip>", "设置 DNS 服务器", "Set the DNS server", "dns"],
+        ["netsh interface ipv4 show subinterfaces", "查看各接口的 MTU", "Show MTU of each interface", "mtu"],
+        ["netsh winhttp show proxy", "查看系统 WinHTTP 代理", "Show the WinHTTP proxy", "代理 proxy"],
+        ["netsh winhttp reset proxy", "清除 WinHTTP 代理", "Reset the WinHTTP proxy", "代理 proxy"],
+        ["netsh winsock reset && netsh int ip reset", "重置 Winsock 和 TCP/IP 协议栈（需要重启）", "Reset Winsock and the TCP/IP stack (reboot needed)", "网络修复 重置 reset"],
+        ["netsh wlan show interfaces", "查看当前 Wi-Fi 连接、信号强度、速率", "Show current Wi-Fi connection details", "wifi 无线 信号"],
+        ["netsh wlan show profile name=\"<SSID>\" key=clear", "查看已保存的 Wi-Fi 密码", "Show a saved Wi-Fi password", "wifi 密码 无线"],
+        ["netsh wlan show wlanreport", "生成 Wi-Fi 诊断报告（HTML）", "Generate a WLAN diagnostic report", "wifi 无线 报告"],
+        ["netsh trace start capture=yes tracefile=C:\\temp\\cap.etl", "开始系统自带抓包（不用装 Wireshark），停止用 netsh trace stop", "Start built-in packet capture", "抓包 capture"],
+        ["netsh trace stop", "停止 netsh 抓包", "Stop the netsh capture", "抓包 capture"],
+        ["pktmon start --capture --pkt-size 0", "用 pktmon 抓包（Win10 2004+），停止用 pktmon stop", "Start packet capture with pktmon", "抓包 pktmon capture"],
+        ["pktmon etl2pcap PktMon.etl --out cap.pcapng", "把 pktmon 抓包转成 Wireshark 能打开的 pcapng", "Convert a pktmon ETL file to pcapng", "抓包 wireshark pcap"],
+        ["nbtstat -A <ip>", "查询远程主机的 NetBIOS 名称", "Query NetBIOS names of a remote host", "netbios 主机名"],
+        ["curl.exe -vk https://<host>", "测试 HTTPS 连通和证书（Win10 1803+ 自带 curl.exe）", "Test HTTPS with the built-in curl.exe", "http https tls curl"],
+        ["net use", "查看已映射的网络驱动器和共享连接", "List mapped drives and share connections", "共享 smb"],
+        ["net use Z: \\\\<server>\\<share> /user:<domain>\\<user>", "映射网络驱动器", "Map a network drive", "共享 smb 映射"],
+        ["net use * /delete /y", "断开所有网络共享连接", "Disconnect all network shares", "共享 smb"],
+        ["net view \\\\<server>", "查看服务器上的共享列表", "List shares on a server", "共享 smb"]
+      ]
+    },
+    {
+      "cat": "网络 Network",
+      "shell": "ps",
+      "items": [
+        ["Test-NetConnection <host> -Port 443", "测试 TCP 端口是否可达（替代 telnet），简写 tnc", "Test TCP port reachability", "端口 连通 telnet tnc port"],
+        ["Test-NetConnection <host> -TraceRoute", "路由跟踪", "Trace route", "路由 traceroute"],
+        ["Resolve-DnsName <domain> -Server <dns-server>", "DNS 查询，可加 -Type MX / TXT / NS", "Resolve a DNS name", "dns 解析 域名"],
+        ["Get-NetIPConfiguration", "查看 IP、网关、DNS 概览", "Show IP configuration overview", "ip 网关 dns"],
+        ["Get-NetAdapter", "查看网卡状态和链路速率", "List network adapters and link speed", "网卡 速率"],
+        ["Restart-NetAdapter -Name \"Ethernet\"", "重启网卡", "Restart a network adapter", "网卡 重启", "⚠ 远程操作会断线", "⚠ Disconnects you when done remotely"],
+        ["Get-NetTCPConnection -State Listen | Sort-Object LocalPort", "列出监听端口", "List listening TCP ports", "端口 监听 listen"],
+        ["Get-Process -Id (Get-NetTCPConnection -LocalPort <port>).OwningProcess", "查看是哪个进程占用了某端口", "Find the process using a port", "端口 占用 进程"],
+        ["Get-NetRoute -AddressFamily IPv4", "查看 IPv4 路由表", "Show IPv4 routes", "路由 route"],
+        ["Get-DnsClientServerAddress -AddressFamily IPv4", "查看各网卡的 DNS 服务器", "Show DNS servers per adapter", "dns"],
+        ["Set-DnsClientServerAddress -InterfaceAlias \"Ethernet\" -ServerAddresses <dns1>,<dns2>", "设置 DNS 服务器", "Set DNS servers", "dns"],
+        ["Clear-DnsClientCache", "清除 DNS 缓存", "Clear the DNS cache", "dns 缓存"],
+        ["Get-NetNeighbor -AddressFamily IPv4", "查看 ARP 表", "Show the ARP table", "arp mac"],
+        ["Invoke-WebRequest -Uri https://<host> -UseBasicParsing", "发起 HTTP 请求测试网站", "Send an HTTP request", "http web"],
+        ["[Net.ServicePointManager]::SecurityProtocol = 'Tls12'", "PowerShell 5.1 访问 HTTPS 报 TLS 错误时先执行这行", "Enable TLS 1.2 in Windows PowerShell 5.1", "tls https"]
+      ]
+    },
+    {
+      "cat": "防火墙 Firewall",
+      "shell": "cmd",
+      "items": [
+        ["netsh advfirewall show allprofiles", "查看域、专用、公用三个配置文件的防火墙状态", "Show firewall state for all profiles", "防火墙 firewall"],
+        ["netsh advfirewall firewall add rule name=\"Allow TCP 8080\" dir=in action=allow protocol=TCP localport=8080", "添加入站放行规则", "Add an inbound allow rule", "防火墙 规则 端口 firewall"],
+        ["netsh advfirewall firewall delete rule name=\"Allow TCP 8080\"", "按名称删除规则", "Delete a rule by name", "防火墙 规则 firewall"],
+        ["netsh advfirewall set allprofiles state off", "关闭所有配置文件的防火墙（排障用）", "Turn off the firewall for all profiles", "防火墙 关闭 firewall", "⚠ 排障完用 state on 恢复", "⚠ Turn it back on with \"state on\" when done"],
+        ["wf.msc", "打开高级安全 Windows 防火墙", "Open Windows Defender Firewall with Advanced Security", "防火墙 firewall"]
+      ]
+    },
+    {
+      "cat": "防火墙 Firewall",
+      "shell": "ps",
+      "items": [
+        ["Get-NetFirewallProfile | Format-Table Name, Enabled", "查看防火墙配置文件状态", "Show firewall profile state", "防火墙 firewall"],
+        ["New-NetFirewallRule -DisplayName \"Allow TCP 8080\" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow", "添加入站放行规则", "Add an inbound allow rule", "防火墙 规则 端口 firewall"],
+        ["Get-NetFirewallRule -Enabled True -Direction Inbound | Select-Object DisplayName, Action", "列出已启用的入站规则", "List enabled inbound rules", "防火墙 规则 firewall"],
+        ["Get-NetFirewallPortFilter | Where-Object LocalPort -eq <port> | Get-NetFirewallRule", "查找涉及某个端口的规则", "Find firewall rules for a port", "防火墙 端口 firewall"]
+      ]
+    },
+    {
+      "cat": "系统信息 System",
+      "shell": "cmd",
+      "items": [
+        ["systeminfo", "系统版本、补丁、启动时间、内存、所属域等", "Detailed OS and hardware information", "版本 补丁 启动 内存"],
+        ["winver", "弹窗查看 Windows 版本号", "Show the Windows version dialog", "版本 version"],
+        ["hostname", "查看计算机名", "Show the computer name", "主机名 计算机名"],
+        ["whoami /all", "当前用户、所属组、权限和 SID", "Current user, groups, privileges and SID", "用户 权限 组 sid"],
+        ["set", "列出所有环境变量", "List environment variables", "环境变量 env"],
+        ["echo %PATH%", "查看 PATH 环境变量", "Show PATH", "环境变量 path"],
+        ["driverquery /v", "列出已安装的驱动", "List installed drivers", "驱动 driver"],
+        ["gpresult /r", "查看已应用的组策略", "Show applied Group Policy", "组策略 gpo"],
+        ["gpresult /h C:\\temp\\gp.html", "导出详细组策略报告（HTML）", "Export a Group Policy HTML report", "组策略 gpo 报告"],
+        ["gpupdate /force", "强制刷新组策略", "Force a Group Policy refresh", "组策略 gpo"],
+        ["dsregcmd /status", "查看 Azure AD（Entra ID）加入状态", "Show Azure AD / Entra join status", "aad entra 域 加入"],
+        ["nltest /dsgetdc:<domain>", "查找域控制器，确认域连通", "Locate a domain controller", "域 dc ad"],
+        ["nltest /sc_verify:<domain>", "验证本机与域的安全通道", "Verify the secure channel to the domain", "域 信任 ad"],
+        ["w32tm /query /status", "查看时间同步状态", "Show time sync status", "时间 ntp"],
+        ["w32tm /resync", "立即同步时间（需要管理员）", "Resync time now", "时间 ntp"],
+        ["tzutil /g", "查看当前时区", "Show the current time zone", "时区 timezone"],
+        ["powercfg /batteryreport", "生成电池健康报告（HTML）", "Generate a battery report", "电池 battery"],
+        ["slmgr /dlv", "查看 Windows 激活详情", "Show activation details", "激活 license"],
+        ["manage-bde -status", "查看 BitLocker 加密状态", "Show BitLocker status", "bitlocker 加密"]
+      ]
+    },
+    {
+      "cat": "系统信息 System",
+      "shell": "ps",
+      "items": [
+        ["Get-ComputerInfo -Property OsName, OsVersion, OsBuildNumber, CsName, CsDomain", "查看系统版本、计算机名、所属域", "Show OS version, computer name and domain", "版本 域 主机名"],
+        ["(Get-CimInstance Win32_OperatingSystem).LastBootUpTime", "查看上次开机时间", "Show the last boot time", "开机 启动 uptime"],
+        ["Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SerialNumber, SMBIOSBIOSVersion", "查看序列号和 BIOS 版本", "Show serial number and BIOS version", "序列号 sn bios"],
+        ["Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer, Model, TotalPhysicalMemory", "查看机型和内存", "Show model and memory", "型号 内存"],
+        ["Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10", "最近安装的 10 个补丁", "Most recently installed updates", "补丁 kb 更新"],
+        ["$PSVersionTable", "查看 PowerShell 版本", "Show the PowerShell version", "powershell 版本"],
+        ["$env:Path -split ';'", "逐行显示 PATH", "Show PATH entries one per line", "path 环境变量"],
+        ["Get-PnpDevice -PresentOnly -Status ERROR", "列出有问题的设备（设备管理器里的黄色感叹号）", "List devices in an error state", "设备 驱动"],
+        ["Get-MpComputerStatus | Select-Object AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated", "查看 Defender 防病毒状态", "Show Microsoft Defender status", "defender 杀毒 安全"]
+      ]
+    },
+    {
+      "cat": "进程与服务 Process",
+      "shell": "cmd",
+      "items": [
+        ["tasklist", "列出所有进程", "List all processes", "进程 process"],
+        ["tasklist /svc", "列出进程和它承载的服务", "List processes with hosted services", "进程 服务 svchost"],
+        ["tasklist | findstr /i <name>", "按名称查找进程", "Find a process by name", "进程 查找"],
+        ["tasklist /fi \"PID eq <pid>\"", "按 PID 查进程", "Find a process by PID", "进程 pid"],
+        ["taskkill /PID <pid> /F", "按 PID 强制结束进程", "Force-kill a process by PID", "进程 结束 kill"],
+        ["taskkill /IM <name>.exe /F /T", "按名称结束进程及其子进程", "Kill a process tree by image name", "进程 结束 kill"],
+        ["sc query <service>", "查看服务状态", "Query a service's status", "服务 service"],
+        ["sc qc <service>", "查看服务配置（启动类型、路径、运行账户）", "Show a service's configuration", "服务 启动类型 service"],
+        ["sc config <service> start= auto", "设置服务自动启动（start= 后面必须有空格）", "Set a service to start automatically", "服务 启动类型 service"],
+        ["net start <service>", "启动服务", "Start a service", "服务 service"],
+        ["net stop <service>", "停止服务", "Stop a service", "服务 service"],
+        ["schtasks /query /fo LIST /v", "列出计划任务详情", "List scheduled tasks verbosely", "计划任务 task"],
+        ["shutdown /r /t 0", "立即重启", "Restart now", "重启 reboot", "⚠ 远程时先确认客户同意", "⚠ Get the customer's OK first when working remotely"],
+        ["shutdown /s /t 0", "立即关机", "Shut down now", "关机 shutdown", "⚠ 远程关机后就连不上了", "⚠ You can't reconnect after a remote shutdown"],
+        ["shutdown /a", "取消计划中的关机或重启", "Abort a pending shutdown", "关机 取消"]
+      ]
+    },
+    {
+      "cat": "进程与服务 Process",
+      "shell": "ps",
+      "items": [
+        ["Get-Process | Sort-Object CPU -Descending | Select-Object -First 10", "累计 CPU 时间最高的 10 个进程", "Top 10 processes by CPU time", "进程 cpu 占用"],
+        ["Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 10 Name, Id, @{n='MB';e={[int]($_.WorkingSet64/1MB)}}", "内存占用最高的 10 个进程", "Top 10 processes by memory", "进程 内存 占用"],
+        ["Stop-Process -Name <name> -Force", "按名称强制结束进程", "Force-stop a process by name", "进程 结束 kill"],
+        ["Get-Service | Where-Object Status -eq 'Running'", "列出运行中的服务", "List running services", "服务 service"],
+        ["Get-Service -Name *<keyword>*", "按名称模糊查找服务", "Find services by name", "服务 查找 service"],
+        ["Restart-Service -Name <service> -Force", "重启服务", "Restart a service", "服务 重启 service"],
+        ["Set-Service -Name <service> -StartupType Automatic", "设置服务自动启动", "Set a service to start automatically", "服务 启动类型 service"],
+        ["Get-ScheduledTask | Where-Object State -ne 'Disabled'", "列出启用中的计划任务", "List enabled scheduled tasks", "计划任务 task"]
+      ]
+    },
+    {
+      "cat": "文件 Files",
+      "shell": "cmd",
+      "items": [
+        ["dir /s /b *.log", "递归列出匹配文件的完整路径", "Recursively list matching files", "查找 文件 find"],
+        ["where <program>", "查找可执行文件在哪里", "Locate an executable on PATH", "路径 which"],
+        ["tree /f", "以树状显示目录和文件", "Show a directory tree", "目录 tree"],
+        ["type <file>", "显示文件内容", "Print a file's contents", "cat 查看"],
+        ["robocopy <src> <dst> /E /Z /R:2 /W:5 /MT:16 /LOG:copy.log", "可靠复制目录（断点续传、多线程、记录日志）", "Robust multithreaded directory copy", "复制 copy 拷贝"],
+        ["robocopy <src> <dst> /MIR", "镜像同步目录", "Mirror a directory", "同步 镜像 mirror", "⚠ 目标目录里多出来的文件会被删除", "⚠ Extra files in the destination are deleted"],
+        ["del /f /q <file>", "强制删除文件", "Force-delete a file", "删除 delete"],
+        ["rmdir /s /q <dir>", "删除目录及全部内容", "Remove a directory recursively", "删除 目录", "⚠ 不经过回收站", "⚠ Bypasses the Recycle Bin"],
+        ["findstr /s /i /n \"error\" *.log", "在文件中递归搜索文本，显示行号", "Search text in files recursively", "搜索 grep 查找"],
+        ["certutil -hashfile <file> SHA256", "计算文件哈希（也可以用 MD5、SHA1）", "Compute a file hash", "hash 校验 sha256 md5"],
+        ["icacls <path>", "查看 NTFS 权限", "Show NTFS permissions", "权限 acl ntfs"],
+        ["icacls <path> /grant <user>:(OI)(CI)F /T", "给用户完全控制权限（包括子目录）", "Grant full control recursively", "权限 acl ntfs"],
+        ["takeown /f <path> /r /d y", "获取文件或目录的所有权", "Take ownership of files", "权限 所有权"],
+        ["attrib -h -s -r <file>", "去掉隐藏、系统、只读属性", "Clear hidden/system/read-only attributes", "属性 隐藏"],
+        ["mklink /D <link> <target>", "创建目录符号链接（需要管理员）", "Create a directory symlink", "链接 symlink"],
+        ["tar -xf <file>.zip", "解压 zip / tar.gz（Win10 起自带 tar）", "Extract archives with built-in tar", "解压 zip"],
+        ["ipconfig /all | clip", "把命令输出复制到剪贴板", "Pipe command output to the clipboard", "剪贴板 clip 复制"],
+        ["start .", "在资源管理器里打开当前目录", "Open the current folder in Explorer", "explorer 资源管理器"]
+      ]
+    },
+    {
+      "cat": "文件 Files",
+      "shell": "ps",
+      "items": [
+        ["Get-ChildItem -Path <dir> -Recurse -Filter *.log", "递归查找文件", "Find files recursively", "查找 文件 find"],
+        ["Get-ChildItem C:\\ -Recurse -File -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 20 FullName, @{n='MB';e={[int]($_.Length/1MB)}}", "找出最大的 20 个文件", "Find the 20 largest files", "大文件 磁盘空间 清理"],
+        ["Get-Content <file> -Tail 50 -Wait", "实时跟踪日志末尾（类似 tail -f）", "Follow the end of a file", "tail 日志 实时"],
+        ["Select-String -Path *.log -Pattern \"error\"", "在文件中搜索文本（类似 grep）", "Search text in files", "搜索 grep 查找"],
+        ["Get-FileHash <file> -Algorithm SHA256", "计算文件哈希", "Compute a file hash", "hash 校验 sha256"],
+        ["Remove-Item <path> -Recurse -Force", "删除文件或目录", "Delete files or directories", "删除 delete", "⚠ 不经过回收站", "⚠ Bypasses the Recycle Bin"],
+        ["Compress-Archive -Path <dir> -DestinationPath out.zip", "压缩成 zip", "Create a zip archive", "压缩 zip"],
+        ["Expand-Archive -Path <file>.zip -DestinationPath <dir>", "解压 zip", "Extract a zip archive", "解压 zip"],
+        ["Get-Acl <path> | Format-List", "查看权限", "Show permissions", "权限 acl"],
+        ["ii .", "在资源管理器里打开当前目录（Invoke-Item）", "Open the current folder in Explorer", "explorer 资源管理器"]
+      ]
+    },
+    {
+      "cat": "磁盘 Disk",
+      "shell": "cmd",
+      "items": [
+        ["chkdsk C: /f", "检查并修复磁盘错误（系统盘需要重启后执行）", "Check and fix disk errors", "磁盘 修复 chkdsk"],
+        ["sfc /scannow", "扫描并修复系统文件（需要管理员）", "Scan and repair system files", "系统文件 修复 sfc"],
+        ["DISM /Online /Cleanup-Image /RestoreHealth", "修复系统映像，sfc 修不好时先运行这个", "Repair the Windows image", "修复 dism"],
+        ["cleanmgr", "磁盘清理", "Disk Cleanup", "清理 空间"],
+        ["fsutil volume diskfree C:", "查看磁盘剩余空间", "Show free disk space", "空间 磁盘"],
+        ["diskpart", "磁盘分区工具（进入后用 list disk / list volume）", "Disk partitioning tool", "分区 磁盘", "⚠ 操作前确认选中的是哪块磁盘", "⚠ Double-check which disk is selected first"]
+      ]
+    },
+    {
+      "cat": "磁盘 Disk",
+      "shell": "ps",
+      "items": [
+        ["Get-Volume", "查看各分区大小和剩余空间", "Show volumes with size and free space", "空间 磁盘 分区"],
+        ["Get-PSDrive -PSProvider FileSystem", "查看各盘符已用和剩余空间", "Show used/free space per drive", "空间 磁盘"],
+        ["Get-Disk", "列出磁盘", "List disks", "磁盘"],
+        ["Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus, Size", "查看物理磁盘类型和健康状态", "Show physical disk type and health", "磁盘 健康 ssd"]
+      ]
+    },
+    {
+      "cat": "用户与权限 Users",
+      "shell": "cmd",
+      "items": [
+        ["net user", "列出本地用户", "List local users", "用户 user"],
+        ["net user <user>", "查看本地用户详情（上次登录、密码过期等）", "Show local user details", "用户 user"],
+        ["net user <user> /domain", "查看域用户详情（锁定、过期、所属组）", "Show domain user details", "域 用户 锁定 ad"],
+        ["net user <user> <password> /add", "新建本地用户", "Create a local user", "用户 新建"],
+        ["net user <user> *", "重置用户密码（交互输入）", "Reset a user's password interactively", "用户 密码"],
+        ["net localgroup administrators", "查看本地管理员组成员", "List local Administrators", "管理员 组 admin"],
+        ["net localgroup administrators <user> /add", "把用户加入本地管理员组", "Add a user to local Administrators", "管理员 组 admin"],
+        ["net accounts", "查看密码策略和锁定策略", "Show password and lockout policy", "密码策略 锁定"],
+        ["runas /user:<domain>\\<user> cmd", "以其他用户身份运行", "Run as another user", "用户 runas"],
+        ["klist", "查看 Kerberos 票据", "List Kerberos tickets", "kerberos 票据"],
+        ["klist purge", "清除 Kerberos 票据", "Purge Kerberos tickets", "kerberos 票据"],
+        ["cmdkey /list", "查看保存的凭据", "List stored credentials", "凭据 密码"],
+        ["cmdkey /delete:<target>", "删除保存的凭据", "Delete a stored credential", "凭据 密码"],
+        ["quser", "查看登录到本机的用户会话", "List user sessions", "会话 登录 session"],
+        ["logoff <session-id>", "注销指定会话", "Log off a session", "会话 注销 session"]
+      ]
+    },
+    {
+      "cat": "用户与权限 Users",
+      "shell": "ps",
+      "items": [
+        ["Get-LocalUser", "列出本地用户及启用状态", "List local users", "用户 user"],
+        ["Get-LocalGroupMember -Group Administrators", "查看本地管理员组成员", "List local Administrators", "管理员 组 admin"],
+        ["Start-Process powershell -Verb RunAs", "以管理员身份打开 PowerShell", "Open an elevated PowerShell", "管理员 提权 admin"],
+        ["Set-ExecutionPolicy RemoteSigned -Scope CurrentUser", "允许当前用户运行本地脚本", "Allow running local scripts", "脚本 执行策略"],
+        ["Get-ExecutionPolicy -List", "查看各级别的执行策略", "Show execution policies", "脚本 执行策略"],
+        ["Get-ADUser <user> -Properties LockedOut, PasswordLastSet, LastLogonDate", "查看域用户状态（需要 RSAT AD 模块）", "Show AD user status (RSAT)", "域 用户 ad 锁定"],
+        ["Search-ADAccount -LockedOut", "列出被锁定的域账户（需要 RSAT AD 模块）", "List locked-out AD accounts", "域 锁定 ad"],
+        ["Unlock-ADAccount -Identity <user>", "解锁域账户（需要 RSAT AD 模块）", "Unlock an AD account", "域 解锁 ad"]
+      ]
+    },
+    {
+      "cat": "日志 Logs",
+      "shell": "ps",
+      "items": [
+        ["Get-WinEvent -LogName System -MaxEvents 50", "最近 50 条系统日志", "Latest 50 System events", "事件 日志 event"],
+        ["Get-WinEvent -FilterHashtable @{LogName='System'; Level=2; StartTime=(Get-Date).AddHours(-24)}", "最近 24 小时的系统错误事件", "System errors in the last 24 hours", "事件 错误 日志 event"],
+        ["Get-WinEvent -FilterHashtable @{LogName='Application'; Level=1,2} -MaxEvents 50", "应用程序日志里的严重和错误事件", "Critical/error Application events", "事件 错误 日志 应用"],
+        ["Get-WinEvent -FilterHashtable @{LogName='System'; Id=41,1074,6005,6006,6008} -MaxEvents 30", "开关机记录（41 和 6008 表示异常关机）", "Startup/shutdown and unexpected shutdown events", "开机 关机 重启 断电 事件"],
+        ["Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 20", "最近的登录失败事件（需要管理员）", "Recent failed logons", "登录失败 安全 事件 4625"],
+        ["Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4740} -MaxEvents 20", "账户锁定事件（在域控上查）", "Account lockout events (run on a DC)", "锁定 安全 事件 4740"]
+      ]
+    },
+    {
+      "cat": "日志 Logs",
+      "shell": "cmd",
+      "items": [
+        ["wevtutil qe System /c:20 /rd:true /f:text", "用命令行查看最近 20 条系统日志", "Show the latest 20 System events", "事件 日志 event"],
+        ["wevtutil epl System C:\\temp\\system.evtx", "导出系统日志（发给厂商分析）", "Export the System log to .evtx", "事件 导出 日志"]
+      ]
+    },
+    {
+      "cat": "软件包 Packages",
+      "shell": "cmd",
+      "items": [
+        ["winget search <name>", "搜索软件", "Search for a package", "安装 软件 winget"],
+        ["winget install <id>", "安装软件", "Install a package", "安装 软件 winget"],
+        ["winget upgrade --all", "升级所有可升级的软件", "Upgrade all packages", "升级 更新 winget"],
+        ["winget list", "列出已安装的软件", "List installed packages", "软件 列表 winget"],
+        ["winget uninstall <id>", "卸载软件", "Uninstall a package", "卸载 winget"]
+      ]
+    },
+    {
+      "cat": "软件包 Packages",
+      "shell": "ps",
+      "items": [
+        ["Get-ItemProperty HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\* | Select-Object DisplayName, DisplayVersion | Sort-Object DisplayName", "从注册表列出已安装的软件和版本（64 位）", "List installed software from the registry", "软件 版本 已安装"],
+        ["Get-WindowsCapability -Online -Name OpenSSH*", "查看 OpenSSH 客户端和服务端是否已安装", "Check OpenSSH client/server capability", "ssh openssh"]
+      ]
+    },
+    {
+      "cat": "远程 Remote",
+      "shell": "cmd",
+      "items": [
+        ["mstsc /v:<host> /admin", "远程桌面连接（/admin 连管理会话）", "Open Remote Desktop to a host", "rdp 远程桌面"],
+        ["qwinsta /server:<host>", "查看远程主机上的会话", "List sessions on a remote host", "rdp 会话 session"],
+        ["reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\" /v fDenyTSConnections", "检查是否允许远程桌面（0 表示已开启）", "Check whether RDP is enabled (0 = enabled)", "rdp 远程桌面 注册表"]
+      ]
+    },
+    {
+      "cat": "远程 Remote",
+      "shell": "ps",
+      "items": [
+        ["Enter-PSSession -ComputerName <host>", "进入远程 PowerShell 会话", "Start an interactive remote session", "winrm 远程 powershell"],
+        ["Invoke-Command -ComputerName <host> -ScriptBlock { hostname }", "在远程主机上执行命令", "Run a command on a remote host", "winrm 远程 powershell"],
+        ["Enable-PSRemoting -Force", "启用 PowerShell 远程管理（WinRM）", "Enable PowerShell remoting", "winrm 远程"]
+      ]
+    },
+    {
+      "cat": "安全与证书 Security",
+      "shell": "ps",
+      "items": [
+        ["Get-ChildItem Cert:\\LocalMachine\\My | Select-Object Subject, Thumbprint, NotAfter", "列出本机个人证书和到期时间", "List machine certificates with expiry", "证书 cert 到期"],
+        ["Get-ChildItem Cert:\\LocalMachine\\Root | Where-Object Subject -like '*<name>*'", "在受信任的根证书里查找", "Search trusted root certificates", "证书 根证书 ca"],
+        ["Import-Certificate -FilePath <cert>.cer -CertStoreLocation Cert:\\LocalMachine\\Root", "导入根证书到本机受信任根（比如防火墙 SSL 解密用的 CA）", "Import a CA into Trusted Root (e.g. SSL inspection CA)", "证书 根证书 ca 导入 ssl解密"]
+      ]
+    },
+    {
+      "cat": "安全与证书 Security",
+      "shell": "cmd",
+      "items": [
+        ["certutil -verify -urlfetch <cert>.cer", "验证证书链和吊销状态（CRL / OCSP）", "Verify a certificate chain and revocation", "证书 吊销 crl ocsp"],
+        ["certutil -dump <cert>.cer", "查看证书详情", "Dump certificate details", "证书 cert"]
+      ]
+    },
+    {
+      "cat": "快捷打开 Shortcuts",
+      "shell": "cmd",
+      "items": [
+        ["ncpa.cpl", "网络连接（网卡列表）", "Network Connections", "运行 win+r 网卡"],
+        ["services.msc", "服务", "Services", "运行 win+r 服务"],
+        ["eventvwr.msc", "事件查看器", "Event Viewer", "运行 win+r 日志 事件"],
+        ["devmgmt.msc", "设备管理器", "Device Manager", "运行 win+r 驱动 设备"],
+        ["compmgmt.msc", "计算机管理", "Computer Management", "运行 win+r"],
+        ["diskmgmt.msc", "磁盘管理", "Disk Management", "运行 win+r 磁盘 分区"],
+        ["taskmgr", "任务管理器", "Task Manager", "运行 win+r 进程"],
+        ["resmon", "资源监视器（看哪个进程占网络、磁盘）", "Resource Monitor", "运行 win+r 网络 磁盘 性能"],
+        ["perfmon", "性能监视器", "Performance Monitor", "运行 win+r 性能"],
+        ["msinfo32", "系统信息", "System Information", "运行 win+r 系统"],
+        ["sysdm.cpl", "系统属性（计算机名、加域、远程设置）", "System Properties", "运行 win+r 域 远程"],
+        ["appwiz.cpl", "程序和功能（卸载软件）", "Programs and Features", "运行 win+r 卸载 软件"],
+        ["firewall.cpl", "Windows 防火墙", "Windows Firewall", "运行 win+r 防火墙"],
+        ["inetcpl.cpl", "Internet 选项（代理、证书）", "Internet Options (proxy, certificates)", "运行 win+r 代理 proxy"],
+        ["certlm.msc", "本机证书管理", "Local Machine certificates", "运行 win+r 证书"],
+        ["certmgr.msc", "当前用户证书管理", "Current User certificates", "运行 win+r 证书"],
+        ["lusrmgr.msc", "本地用户和组", "Local Users and Groups", "运行 win+r 用户"],
+        ["gpedit.msc", "本地组策略编辑器", "Local Group Policy Editor", "运行 win+r 组策略"],
+        ["regedit", "注册表编辑器", "Registry Editor", "运行 win+r 注册表"],
+        ["shell:startup", "当前用户的启动文件夹", "Current user's Startup folder", "运行 win+r 启动 开机"],
+        ["%temp%", "临时文件夹", "Temp folder", "运行 win+r 临时 清理"]
+      ]
+    }
+  ]
+}
