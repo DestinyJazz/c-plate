@@ -138,6 +138,26 @@ Built-in commands live in `data/builtin/*.json`; each entry is `[command, Chines
 
 </details>
 
+## Code signing policy
+
+Starting with the next release, the Windows files on the [download page](../../releases/latest) will be code-signed, so you can check that they haven't been changed since they were built. C-Plate 0.1.6 and earlier are not signed.
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org)
+
+- **What gets signed:** only files that GitHub Actions builds from the source code in this repository. Nothing built on a personal computer is signed.
+- **Approval:** every release is approved by hand before it's signed.
+- **Team roles:**
+  - Committers and reviewers: [DestinyJazz](https://github.com/DestinyJazz)
+  - Approvers: [DestinyJazz](https://github.com/DestinyJazz)
+
+  Changes from anyone else (pull requests) are reviewed by a committer before they're merged.
+
+### Privacy policy
+
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+
+In fact, C-Plate makes no network connections at all. Your commands and settings are stored only on your computer, in `%APPDATA%\c-plate\`.
+
 ## Security
 
 Please don't report security problems in a public issue; see the [security policy](.github/SECURITY.md) to tell us privately.
@@ -289,6 +309,27 @@ npm run dist       # 打包成 exe（在 dist/ 里）
 内置命令在 `data/builtin/*.json`，每条是 `[命令, 中文说明, 英文说明, 标签, 备注]`，欢迎补充。
 
 </details>
+
+## 代码签名政策（Code signing policy）
+
+从下一个版本开始，[下载页面](../../releases/latest)上的 Windows 文件都会有代码签名，你可以用它确认文件在构建之后没有被改动过。C-Plate 0.1.6 及更早的版本没有签名。
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org)
+（免费代码签名由 SignPath.io 提供，证书由 SignPath Foundation 签发。）
+
+- **签名范围**：只签 GitHub Actions 从本仓库源代码构建出来的文件，不签任何在个人电脑上打包的文件。
+- **批准**：每个版本在签名前都要人工批准。
+- **团队角色**：
+  - 提交者和审核者（Committers and reviewers）：[DestinyJazz](https://github.com/DestinyJazz)
+  - 批准者（Approvers）：[DestinyJazz](https://github.com/DestinyJazz)
+
+  其他人提交的修改（pull request）都要经过提交者审核才会合并。
+
+### 隐私政策（Privacy policy）
+
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+
+除非用户或安装、操作本程序的人明确要求，本程序不会把任何资料传送到其他网络系统。实际上 C-Plate 完全不联网，你的命令和设置只保存在你电脑的 `%APPDATA%\c-plate\` 里。
 
 ## 安全
 

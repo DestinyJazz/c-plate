@@ -99,6 +99,8 @@ jobs:
             echo '```'
             echo
             echo "验证 / Verify: \`gh attestation verify <file> --repo $GITHUB_REPOSITORY\`"
+            echo
+            echo "[Code signing policy / 代码签名政策]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY#code-signing-policy)"
           } > notes.md
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
             --title "C-Plate $TAG" --notes-file notes.md \
