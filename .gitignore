@@ -16,3 +16,6 @@ dist/
 *.key
 
 *.log
+
+# 网站的构建结果（Vercel 部署时会重新生成）
+site/dist/

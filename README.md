@@ -8,7 +8,7 @@ C-Plate sits on your desktop like a sticky note, with 560+ everyday commands for
 
 <p align="center"><img src="docs/images/en-demo.gif" width="600" alt="Press Ctrl+Alt+K, type “port listen”, pick a command and press Enter to copy it"></p>
 
-<p align="center"><a href="../../releases/latest"><b>⬇ Free download (Windows)</b></a></p>
+<p align="center"><a href="../../releases/latest"><b>⬇ Free download (Windows)</b></a> · <a href="https://c-plate.poetreex.com/">Website and command cheat sheets</a></p>
 
 ## What it does
 
@@ -180,7 +180,7 @@ C-Plate 像一张贴在桌面上的便利贴，收录了 560 多条 Windows、Li
 
 <p align="center"><img src="docs/images/zh-demo.gif" width="600" alt="按 Ctrl+Alt+K 呼出，输入「端口 监听」，找到命令后按 Enter 复制"></p>
 
-<p align="center"><a href="../../releases/latest"><b>⬇ 免费下载（Windows）</b></a></p>
+<p align="center"><a href="../../releases/latest"><b>⬇ 免费下载（Windows）</b></a> · <a href="https://c-plate.poetreex.com/zh/">网站和命令速查表</a></p>
 
 ## 能做什么
 
