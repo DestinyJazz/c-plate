@@ -20,6 +20,8 @@ def resize(img, width):
 
 for lang, typing_ms in (("zh", 260), ("en", 110)):
     files = sorted(src.glob(f"{lang}-f*.png"), key=lambda p: int(re.search(r"-f(\d+)", p.name).group(1)))
+    if not files:  # only some captures were redone
+        continue
     frames = [resize(Image.open(p).convert("RGB"), GIF_WIDTH) for p in files]
     n = len(frames)
     # first frame: empty search; then typing; last typed frame; arrow down; copied toast

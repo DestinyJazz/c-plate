@@ -1,5 +1,6 @@
 // Regenerates the README screenshots and demo GIFs in docs/images/.
-// Usage: npm run readme-media   (needs Python with Pillow for the GIFs)
+// Usage: npm run readme-media [-- <name filter>]   (needs Python with Pillow for the GIFs)
+//   e.g. npm run readme-media -- table-dark   only redoes the files whose name contains "table-dark"
 //
 // Each capture starts the app in dev mode with its own temporary data folder and sample
 // commands, runs a script in the window (CPLATE_SNAPSHOT_JS), and saves a screenshot
@@ -9,7 +10,9 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { specs } = require('./specs');
+const filter = process.argv[2] || '';
+const specs = require('./specs').specs.filter((s) => s.out.includes(filter));
+if (!specs.length) { console.error(`no capture matches "${filter}"`); process.exit(1); }
 
 const project = path.resolve(__dirname, '../..');
 const { parseRows } = require(path.join(project, 'lib/importers.js'));

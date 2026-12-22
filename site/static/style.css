@@ -115,11 +115,20 @@ kbd {
   padding: 7px 12px; border: 1px solid rgba(247, 201, 72, .35); border-radius: 999px; background: var(--yellow-soft);
 }
 .kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 10px var(--yellow); animation: pulse 2s infinite; }
-.hero h1 { font-size: clamp(2.2rem, 4.2vw, 3.25rem); font-weight: 800; letter-spacing: -.03em; margin-bottom: .5em; }
+.hero h1 { font-size: clamp(1.85rem, 4.2vw, 3.25rem); font-weight: 800; letter-spacing: -.03em; margin-bottom: .5em; }
 .hero h1 span { display: block; }
 .hl { color: var(--yellow); text-shadow: 0 0 32px rgba(247, 201, 72, .35); }
 .lead { font-size: 1.12rem; color: #c9cdd2; max-width: 60ch; }
 .meta { font: .85rem/1.5 var(--mono); color: var(--muted); }
+
+.hero-points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 9px; }
+.hero-points li { position: relative; padding-left: 30px; color: #d4d7db; }
+.hero-points li::before {
+  content: "✓"; position: absolute; left: 0; top: .12em; display: grid; place-items: center; width: 20px; height: 20px;
+  font: 700 .72rem/1 var(--mono); color: var(--ink); background: var(--yellow); border-radius: 6px;
+}
+.hero-points li.star { color: var(--fg); font-weight: 600; }
+.hero-points li.star::before { content: "+"; box-shadow: 0 0 14px rgba(247, 201, 72, .6); }
 
 /* demo window: looks like the app */
 .demo {
@@ -202,6 +211,23 @@ thead th { font: 600 .78rem/1.2 var(--mono); text-transform: uppercase; letter-s
 .qa p { margin: 0; color: #c3c7cc; }
 
 .final { background: radial-gradient(700px 300px at 50% 0%, rgba(247, 201, 72, .12), transparent 70%); }
+
+/* "your own commands" section */
+.own { background: radial-gradient(800px 420px at 85% 30%, rgba(247, 201, 72, .09), transparent 70%); }
+.own-in { display: grid; grid-template-columns: .95fr 1.05fr; gap: 52px; align-items: center; }
+.own .kicker { margin-bottom: 14px; }
+.own-points { list-style: none; padding: 0; margin: 28px 0 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.own-points li { padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: rgba(30, 31, 34, .8); }
+.own-points h3 { font-size: 1rem; margin-bottom: .3em; color: var(--yellow); }
+.own-points p { margin: 0; color: var(--muted); font-size: .93rem; }
+.more { font-weight: 600; }
+.own-shot { margin: 0; }
+.own-shot img {
+  display: block; width: 100%; border-radius: 12px; border: 1px solid rgba(247, 201, 72, .35);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 60px rgba(247, 201, 72, .1);
+}
+.prose .own-shot { margin: 28px 0 8px; }
+.b-mine { color: #fff; background: var(--blue); border-color: var(--blue); }
 
 /* ------------------------------------------------------------ cheat-sheet pages */
 .page { padding: 34px 0 80px; }
@@ -293,6 +319,7 @@ thead th { font: 600 .78rem/1.2 var(--mono); text-transform: uppercase; letter-s
 /* ------------------------------------------------------------ responsive */
 @media (max-width: 980px) {
   .hero-in { grid-template-columns: 1fr; gap: 44px; }
+  .own-in { grid-template-columns: 1fr; gap: 36px; }
   .feats { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 720px) {
@@ -300,7 +327,7 @@ thead th { font: 600 .78rem/1.2 var(--mono); text-transform: uppercase; letter-s
   .nav a:not(.btn):not(.lang) { display: none; }
   .hero { padding: 56px 0 52px; }
   .sec { padding: 64px 0; }
-  .feats, .steps { grid-template-columns: 1fr; }
+  .feats, .steps, .own-points { grid-template-columns: 1fr; }
   .foot-in { grid-template-columns: 1fr; }
   .cta-box { flex-direction: column; align-items: flex-start; }
   .toc ol { columns: 1; }

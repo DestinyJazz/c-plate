@@ -2,9 +2,9 @@
 
 **English** · [中文](#c-plate-命令速查)
 
-**Can't remember how a command goes? Press a shortcut, type a few words, and copy it.**
+**Can't remember how a command goes? Press a shortcut, type a few words, and copy it: from 560+ built-in commands, or from your own.**
 
-C-Plate sits on your desktop like a sticky note, with 560+ everyday commands for Windows, Linux and macOS. No more digging through notes or searching the web, and you can add your own commands too.
+C-Plate sits on your desktop like a sticky note, with 560+ everyday commands for Windows, Linux and macOS. The commands you reuse most, like your server names, internal scripts and the exact flags your team uses, aren't in any cheat sheet, so C-Plate lets you **add your own, pasted straight from Excel**, and searches them together with the built-in ones.
 
 <p align="center"><img src="docs/images/en-demo.gif" width="600" alt="Press Ctrl+Alt+K, type “port listen”, pick a command and press Enter to copy it"></p>
 
@@ -18,19 +18,26 @@ Press `Ctrl+Alt+K` and type what you want to do, like "port", "disk" or "flush d
 
 Orange parts of a command, such as `<host>`, are the bits to replace with your own values.
 
+### Add your own commands
+
+This is what makes C-Plate yours. Open Import & Settings and click "Add / paste…" to get a spreadsheet-like table, one command per row:
+
+- **Paste straight from Excel or Google Sheets.** Cells land in the right columns, and a header row (cmd, desc…) is matched by name. Only the command is required.
+- **Write descriptions in any language.** Nothing is guessed from the text.
+- **Searched together with the built-in commands**, marked "Mine". Click "Mine" to see only yours.
+- **Edit any time:** reopen a group in the same table to change cells, add rows or rename it.
+- **Import files too:** CSV, TXT, Markdown or JSON. Drag a file into the window.
+- **Share with your team:** keep a CSV in a shared folder. Everyone imports it, and re-importing the updated file replaces the old version.
+
+<p align="center"><img src="docs/images/en-table.png" width="700" alt="A spreadsheet-like table where you can paste several commands at once"></p>
+
+More on the website: [Your own command cheat sheet](https://c-plate.poetreex.com/your-own-commands/).
+
 ### The usual commands, ready to go
 
 560+ built-in commands for networking, disks, processes, users, services, logs and more. Windows commands are marked cmd or PowerShell, and there are commands for Git, Docker, Kubernetes, ssh and openssl too. Show just one platform if you like, and switch between light and dark.
 
 <p align="center"><img src="docs/images/en-platform-dark.png" width="600" alt="Disk commands for Linux only, in dark mode"></p>
-
-### Add your own commands
-
-Open Import & Settings and click "Add / paste…" to get a spreadsheet-like table: one command per row, descriptions in any language, every other column optional. Already have your commands in Excel or another spreadsheet? Copy them and paste them straight in.
-
-You can open your commands again later to edit them. C-Plate can also import CSV, TXT, Markdown and JSON files: just drag a file into the window.
-
-<p align="center"><img src="docs/images/en-table.png" width="700" alt="A spreadsheet-like table where you can paste several commands at once"></p>
 
 ### Offline and private
 
@@ -73,6 +80,9 @@ Another app may be using the same shortcut; pick a different one in Import & Set
 
 **Where are my commands stored? How do I back them up?**
 In `%APPDATA%\c-plate\` on your computer (Import & Settings has an "Open data folder" button). "Back up my commands" saves them to a file; import that file on a new computer to restore them.
+
+**Can I share my commands with my team?**
+Yes. Keep a CSV file in a shared folder, or send the file saved by "Back up my commands". Each person imports it into their own C-Plate; importing an updated file with the same name replaces the old version.
 
 **Can anyone else see what I copy?**
 C-Plate only puts the command on your clipboard and never sends it anywhere. Note that in a remote desktop session, the clipboard may be shared with the remote computer.
@@ -174,9 +184,9 @@ If you share C-Plate or build something on its code, keep the [NOTICE](NOTICE) f
 
 [English](#c-plate) · **中文**
 
-**忘了命令怎么写？按一下快捷键，打几个字，就能找到并复制。**
+**忘了命令怎么写？按一下快捷键，打几个字，就能找到并复制：可以是内置的 560 多条，也可以是你自己的。**
 
-C-Plate 像一张贴在桌面上的便利贴，收录了 560 多条 Windows、Linux、macOS 常用命令。不用再翻笔记、搜网页，也可以把你自己常用的命令放进来。
+C-Plate 像一张贴在桌面上的便利贴，收录了 560 多条 Windows、Linux、macOS 常用命令。你最常重复用的命令，例如服务器名称、公司内部脚本、团队惯用的参数，是任何速查表都没有的，所以 C-Plate 让你**直接从 Excel 粘贴，加入你自己的命令**，并且和内置命令一起搜。
 
 <p align="center"><img src="docs/images/zh-demo.gif" width="600" alt="按 Ctrl+Alt+K 呼出，输入「端口 监听」，找到命令后按 Enter 复制"></p>
 
@@ -190,19 +200,26 @@ C-Plate 像一张贴在桌面上的便利贴，收录了 560 多条 Windows、Li
 
 命令里橙色的部分（例如 `<host>`）是要换成你自己内容的地方，一眼就看得出来。
 
+### 加入你自己的命令
+
+这是让 C-Plate 变成「你的」工具的关键。打开「导入与设置」，点「填写 / 粘贴…」，会出现一个像 Excel 的表格，一行一条命令：
+
+- **直接从 Excel 或 Google 表格粘贴。**每一格会落在对的列，第一行是表头（命令、说明…）时按名称对应。只有命令必填。
+- **说明用任何语言写都行。**程序不会去猜文字的意思。
+- **跟内置命令一起搜**，标有「我的」；点「我的」就只看你自己的。
+- **随时修改：**用同一个表格重新打开任何一组，改格子、加行、改名称。
+- **也能导入文件：**CSV、TXT、Markdown、JSON，把文件拖进窗口就行。
+- **分享给团队：**把 CSV 放在共享文件夹，大家各自导入；更新后重新导入，就会替换旧的版本。
+
+<p align="center"><img src="docs/images/zh-table.png" width="700" alt="像 Excel 一样的表格，可以直接粘贴多行命令"></p>
+
+网站上有更详细的说明：[你自己的命令速查表](https://c-plate.poetreex.com/zh/your-own-commands/)。
+
 ### 常用命令都准备好了
 
 内置 560 多条命令，涵盖网络、磁盘、进程、用户、服务、日志等，Windows 分 cmd 和 PowerShell 标示，另有 Git、Docker、Kubernetes、ssh、openssl 等。可以只看某个平台的命令，也可以切换浅色和深色外观。
 
 <p align="center"><img src="docs/images/zh-platform-dark.png" width="600" alt="深色外观下只看 Linux 的「磁盘」相关命令"></p>
-
-### 加入你自己的命令
-
-打开「导入与设置」，点「填写 / 粘贴…」，会出现一个像 Excel 的表格：一行一条命令，说明可以用任何语言写，其他栏位都可以不填。在 Excel 或其他表格软件里整理好的命令，复制后直接粘贴进来就行。
-
-已经加入的命令随时可以再打开来修改。也支持直接导入 CSV、TXT、Markdown、JSON 文件，把文件拖进窗口就能导入。
-
-<p align="center"><img src="docs/images/zh-table.png" width="700" alt="像 Excel 一样的表格，可以直接粘贴多行命令"></p>
 
 ### 不联网，保护隐私
 
@@ -245,6 +262,9 @@ C-Plate 完全离线运行，不会连接网络，也不会收集或上传任何
 
 **我的命令存在哪里？怎么备份？**
 存在你电脑的 `%APPDATA%\c-plate\` 文件夹里（「导入与设置」里有「打开数据文件夹」按钮）。点「备份我的命令」可以存成一个文件，换电脑时导入这个文件就能还原。
+
+**能把我的命令分享给团队吗？**
+可以。把 CSV 文件放在共享文件夹里，或者把「备份我的命令」存下的文件发给同事，每个人导入到自己的 C-Plate。之后导入同名的新文件，就会替换旧的版本。
 
 **复制的命令会不会被别人看到？**
 C-Plate 只把命令放进剪贴板，不会传到任何地方。不过要注意：如果你在使用远程桌面，剪贴板内容可能会同步到远程电脑。

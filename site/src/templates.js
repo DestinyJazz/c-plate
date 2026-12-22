@@ -132,6 +132,7 @@ ${ld}
   <div class="wrap top-in">
     <a class="brand" href="${url(lang, '/')}" aria-label="C-Plate"><img src="/assets/icon.png" width="28" height="28" alt=""><span>C-Plate</span></a>
     <nav class="nav" aria-label="Main">
+      <a href="${url(lang, '/your-own-commands/')}">${esc(t.nav.own)}</a>
       <a href="${url(lang, '/')}#library">${esc(t.nav.commands)}</a>
       <a href="${url(lang, '/guide/')}">${esc(t.nav.guide)}</a>
       <a href="${REPO}">${esc(t.nav.github)}</a>
@@ -152,6 +153,7 @@ ${page.body}
     </div>
     <nav aria-label="${esc(T[lang].libTitle)}"><h2>${esc(t.libTitle)}</h2><ul>${cheat.map((c) => `<li><a href="${c.href}">${esc(c.name)}</a></li>`).join('')}</ul></nav>
     <nav aria-label="C-Plate"><h2>C-Plate</h2><ul>
+      <li><a href="${url(lang, '/your-own-commands/')}">${esc(t.nav.own)}</a></li>
       <li><a href="${url(lang, '/guide/')}">${esc(t.nav.guide)}</a></li>
       <li><a href="${REPO}/releases">${esc(t.footerReleases)}</a></li>
       <li><a href="${REPO}">GitHub</a></li>
@@ -200,10 +202,24 @@ function homeBody(ctx, lang) {
       <p class="kicker">${esc(t.heroKicker)}</p>
       <h1><span>${esc(t.heroTitle[0])}</span> <span class="hl">${esc(t.heroTitle[1])}</span></h1>
       <p class="lead">${esc(t.heroLead)}</p>
+      <ul class="hero-points">${t.heroPoints.map((x, i) => `<li${i === 1 ? ' class="star"' : ''}>${esc(x)}</li>`).join('')}</ul>
       <div class="cta-row">${downloadButton(lang, 'btn-lg')}<a class="btn btn-ghost btn-lg" href="${REPO}">${esc(t.ctaGithub)}</a></div>
       <p class="meta">${esc(t.heroMeta(ctx.version))}</p>
     </div>
     ${demo(lang, ctx.demo[lang])}
+  </div>
+</section>
+
+<section class="sec own" id="own">
+  <div class="wrap own-in">
+    <div class="own-copy">
+      <p class="kicker">${esc(t.ownKicker)}</p>
+      <h2>${esc(t.ownTitle)}</h2>
+      <p class="sub">${esc(t.ownLead)}</p>
+      <ul class="own-points">${t.ownPoints.map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ul>
+      <p><a class="more" href="${url(lang, '/your-own-commands/')}">${esc(t.ownMore)} →</a></p>
+    </div>
+    <figure class="own-shot"><img src="/assets/img/${lang}-table-dark.png" width="1200" height="875" alt="${esc(t.ownAlt)}" loading="lazy" decoding="async"></figure>
   </div>
 </section>
 

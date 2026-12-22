@@ -95,5 +95,7 @@ for (const lang of ['zh', 'en']) {
   specs.push({ out: `${lang}-f${n + 1}.png`, lang, mine: lang, width: W, height: H, js: iife(frame, last, 1, l.toast) });
   specs.push({ out: `${lang}-platform-dark.png`, lang, theme: 'dark', mine: lang, width: W, height: H, js: iife(platform, 'linux', l.platQuery) });
   specs.push({ out: `${lang}-table.png`, lang, mine: lang, width: 980, height: 740, js: iife(table, l.table, l.tableName) });
+  // dark version for the website
+  specs.push({ out: `${lang}-table-dark.png`, lang, theme: 'dark', mine: lang, width: 980, height: 740, js: iife(table, l.table, l.tableName) });
 }
 module.exports = { specs };

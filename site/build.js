@@ -13,6 +13,7 @@ const ROOT = path.resolve(__dirname, '..');
 const { loadBuiltin } = require(path.join(ROOT, 'lib/library.js'));
 const { REPO, DOWNLOAD, PLATFORMS, CATS, TOOLS, PLATFORM_INTRO, T } = require('./src/content');
 const { guide } = require('./src/guide');
+const { own } = require('./src/own');
 const tpl = require('./src/templates');
 
 const DEFAULT_SITE = 'https://c-plate.poetreex.com';
@@ -109,6 +110,7 @@ function build({ outDir = path.join(__dirname, 'dist'), site = process.env.SITE_
     const src = path.join(ROOT, `docs/images/${lang}-demo.gif`);
     fs.copyFileSync(src, path.join(A, `img/${lang}-demo.gif`));
     gif[lang] = gifSize(src);
+    fs.copyFileSync(path.join(ROOT, `docs/images/${lang}-table-dark.png`), path.join(A, `img/${lang}-table-dark.png`));
   }
   const assets = {
     css: `/assets/style.css?v=${hash(fs.readFileSync(path.join(A, 'style.css')))}`,
@@ -135,6 +137,7 @@ function build({ outDir = path.join(__dirname, 'dist'), site = process.env.SITE_
     screenshot: `${site}/assets/img/${lang}-demo.gif`,
     license: 'https://www.apache.org/licenses/LICENSE-2.0',
     isAccessibleForFree: true,
+    featureList: T[lang].features.map(([, h, d]) => `${h}: ${d}`),
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     author: { '@id': `${site}/#author` },
     codeRepository: REPO,
@@ -240,6 +243,15 @@ function build({ outDir = path.join(__dirname, 'dist'), site = process.env.SITE_
       }));
     }
 
+    // Your own commands
+    const oTrail = [[home, '/'], [t.ownPageH1, '/your-own-commands/']];
+    write(lang, '/your-own-commands/', tpl.layout(ctx, lang, {
+      path: '/your-own-commands/', title: t.ownPageTitle, desc: t.ownPageDesc, ogType: 'article',
+      body: `<div class="wrap page narrow prose">${tpl.breadcrumb(lang, oTrail)}<header class="page-head"><h1>${tpl.esc(t.ownPageH1)}</h1><p class="lead">${tpl.esc(t.ownPageLead)}</p></header>` +
+        `${own[lang]({ src: `/assets/img/${lang}-table-dark.png`, w: 1200, h: 875 })}${tpl.ctaBox(lang)}</div>`,
+      jsonld: [articleLd(lang, '/your-own-commands/', t.ownPageTitle, t.ownPageDesc), tpl.breadcrumbLd(site, lang, oTrail)],
+    }));
+
     // Guide
     const gTrail = [[home, '/'], [t.guideH1, '/guide/']];
     write(lang, '/guide/', tpl.layout(ctx, lang, {
@@ -291,6 +303,7 @@ ${pagesEn.flatMap((w) => LANGS.map((lang) => `  <url>
 ## Pages
 
 ${line('Home', '/', 'what C-Plate does, features, comparison with tldr, navi and SS64, FAQ')}
+${line('Your own commands', '/your-own-commands/', 'adding your own commands: paste from Excel in any language, import CSV/TXT/Markdown/JSON, edit, share with a team')}
 ${line('Guide', '/guide/', 'shortcuts, adding your own commands, import formats, data location, privacy, verifying downloads')}
 ${platforms.map((pl) => [line(`${pl.name} commands`, pl.path, PLATFORM_INTRO[pl.p].en),
     ...pl.pages.map((pg) => line(`${pl.name} ${pg.c.en.toLowerCase()} commands`, pg.path, `${pg.items.length} commands`))].join('\n')).join('\n')}
@@ -299,6 +312,7 @@ ${tools.map((tl) => line(`${tl.c.en} commands`, tl.path, `${tl.items.length} com
 ## Chinese (中文)
 
 ${line('C-Plate 命令速查（中文首页）', '/zh/', '中文介绍、功能、常见问题')}
+${line('你自己的命令速查表', '/zh/your-own-commands/', '从 Excel 粘贴、导入文件、修改、分享给团队')}
 ${line('使用说明', '/zh/guide/', '快捷键、加入自己的命令、隐私')}
 `;
   fs.writeFileSync(path.join(outDir, 'llms.txt'), llms);
