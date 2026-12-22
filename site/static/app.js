@@ -71,10 +71,10 @@
 
   async function run() {
     const step = /[^\x00-\x7f]/.test(data[0].q) ? 170 : 75;
-    for (let n = 0; ; n = (n + 1) % data.length) {
+    // The page already shows the first query, so the animation starts with the second one.
+    for (let n = 1 % data.length, first = true; ; n = (n + 1) % data.length, first = false) {
       const { q, results } = data[n];
-      await sleep(n === 0 && !run.started ? 2600 : 900);
-      run.started = true;
+      await sleep(first ? 2600 : 900);
       await visible();
       // erase, then type the query
       while (qEl.textContent.length) { qEl.textContent = qEl.textContent.slice(0, -1); await sleep(28); }
