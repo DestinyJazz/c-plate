@@ -78,7 +78,8 @@ const ICON = (n) => `<svg class="i" aria-hidden="true" viewBox="0 0 24 24" width
   '<path d="M13 17h6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 
 function downloadButton(lang, cls = '') {
-  return `<a class="btn btn-primary ${cls}" href="${DOWNLOAD}">${ICON(18)}<span>${esc(T[lang].ctaDownload)}</span></a>`;
+  return `<a class="btn btn-primary ${cls}" href="${DOWNLOAD}">${ICON(18)}<span>${esc(T[lang].ctaDownload)}` +
+    `<small class="dl-count" data-label="${esc(T[lang].ctaCount)}" hidden></small></span></a>`;
 }
 
 /** Full page. ctx: { site, assets, cheatLinks, version } from build.js. */

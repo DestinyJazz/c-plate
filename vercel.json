@@ -4,14 +4,15 @@
   "installCommand": "echo \"site build has no dependencies\"",
   "buildCommand": "node site/build.js",
   "outputDirectory": "site/dist",
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- site data lib/library.js docs/images assets/icon.png package.json vercel.json",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- site api data lib/library.js docs/images assets/icon.png package.json vercel.json",
   "cleanUrls": true,
   "trailingSlash": true,
+  "rewrites": [{ "source": "/downloads.json", "destination": "/api/downloads" }],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests" },
         { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "DENY" },

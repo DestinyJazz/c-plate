@@ -1,5 +1,5 @@
-// C-Plate website: copy buttons and the typing demo. Everything works without this file;
-// it only adds behavior. No network requests, no storage.
+// C-Plate website: copy buttons, the download count and the typing demo. Everything works without
+// this file; it only adds behavior. The one request is /downloads.json on this site. No storage.
 (() => {
   'use strict';
   document.documentElement.classList.add('js');
@@ -26,6 +26,19 @@
     clearTimeout(b._t);
     b._t = setTimeout(() => { b.textContent = b.dataset.label; b.classList.remove('done'); }, 1400);
   });
+
+  // ------------------------------------------------------------ download count
+  // GitHub's number, read by api/downloads.js. It stays hidden below 100 or when it can't be loaded.
+  const counts = document.querySelectorAll('.dl-count');
+  if (counts.length) {
+    fetch('/downloads.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (!Number.isSafeInteger(d?.downloads)) return;
+      for (const c of counts) {
+        c.textContent = c.dataset.label.replace('{n}', d.downloads.toLocaleString('en-US'));
+        c.hidden = false;
+      }
+    }).catch(() => { /* offline or blocked: the button works without the count */ });
+  }
 
   // ------------------------------------------------------------ typing demo
   const demo = document.querySelector('.demo');

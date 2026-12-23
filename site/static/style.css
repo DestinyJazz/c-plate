@@ -90,6 +90,8 @@ kbd {
 .btn-ghost:hover { border-color: var(--yellow); color: var(--yellow); }
 .btn-sm { padding: 7px 14px; font-size: .9rem; border-radius: 8px; }
 .btn-lg { padding: 14px 24px; font-size: 1.05rem; }
+.dl-count { display: block; margin-top: 3px; font-size: .76em; font-weight: 500; opacity: .8; }
+.dl-count[hidden] { display: none; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 14px; }
 .cta-row.center { justify-content: center; }
 

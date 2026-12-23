@@ -73,7 +73,7 @@ ss -tulpn  # listening ports</code></pre>
 <section id="privacy"><h2>Privacy policy</h2>
 <p>This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.</p>
 <p>C-Plate makes no network connections at all: no telemetry, no update checks, no accounts. It only writes to your clipboard when you copy a command, and only reads the clipboard when you paste into its table. In a remote desktop session the clipboard may be shared with the remote computer, so check that nothing sensitive is on it.</p>
-<p>This website has no analytics, cookies or trackers.</p>
+<p>This website has no analytics, cookies or trackers. The download count on the download button is GitHub's public number; clicks on this site aren't counted.</p>
 </section>
 
 <section id="verify"><h2>Verify your download</h2>
@@ -158,7 +158,7 @@ ss -tulpn  # 看监听端口</code></pre>
 <section id="privacy"><h2>隐私政策</h2>
 <p>This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.</p>
 <p>除非用户或安装、操作本程序的人明确要求，本程序不会把任何资料传送到其他网络系统。C-Plate 完全不联网：不收集使用数据、不检查更新、不需要帐号。它只在你复制命令时写入剪贴板，只在你往表格里粘贴时读取剪贴板。使用远程桌面时，剪贴板可能会同步到远程电脑，复制前注意里面没有敏感内容。</p>
-<p>本网站也没有任何统计、cookie 或追踪代码。</p>
+<p>本网站也没有任何统计、cookie 或追踪代码。下载按钮上的下载次数是 GitHub 公开的数字，本网站不记录点击。</p>
 </section>
 
 <section id="verify"><h2>验证下载的文件</h2>
